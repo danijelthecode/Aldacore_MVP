@@ -1,0 +1,58 @@
+/* 11 Integrations: Ivan's layout, Danijel's palette (cream field, lavender plate, white icon tiles, #D8D3CB hairlines). */
+.f11 { background: var(--cream); color: var(--ink); font-family: "Inter", system-ui, sans-serif; padding-block: clamp(88px, 11vw, 160px); }
+.f11-head { display: grid; gap: 24px; max-width: 52rem; }
+.f11-head h2 { font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 400; }
+.f11-head p { font-size: var(--t-lead); line-height: 1.45; letter-spacing: -0.01em; color: var(--grey); max-width: 40rem; }
+
+.f11-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(24px, 2.2vw, 32px); margin-top: clamp(48px, 6vw, 80px); align-items: start; }
+.f11-card { position: sticky; top: 112px; display: grid; gap: 20px; }
+.f11-plate { aspect-ratio: 5 / 4.1; --ui-k: 2.45; --ui-min: 11px; background: var(--lavender); box-shadow: inset 0 0 0 1px rgba(87, 6, 140, 0.08); }
+.f11-plate .ui { --ui-shadow: 0 0 0 1px rgba(36, 28, 59, 0.08), 0.5em 0.9em 2em -1em rgba(36, 28, 59, 0.22); }
+.f11-mcp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-top: 20px; border-top: 1px solid var(--hairline); }
+.f11-mcp__num { font-size: clamp(2.25rem, 1.6rem + 1.6vw, 3rem); line-height: 1; letter-spacing: -0.04em; color: var(--purple-deep); font-variant-numeric: tabular-nums; }
+.f11-mcp__label { font-size: 1.125rem; letter-spacing: -0.01em; }
+.f11-mcp .flag { align-self: center; }
+
+.f11-list { display: grid; gap: clamp(36px, 3.4vw, 48px); }
+.f11-group__label { font-size: var(--t-label); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
+.f11-row { display: grid; grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1fr) 20px; align-items: center; gap: 4px clamp(16px, 2vw, 28px); min-height: 78px; padding: 14px 8px 14px 0; border-bottom: 1px solid var(--hairline); color: var(--ink); transition: background-color 0.3s var(--ease); }
+.f11-row:hover, .f11-row:focus-visible { background: rgba(241, 233, 250, 0.6); }
+.f11-row:focus-visible { outline-offset: -2px; border-radius: 6px; }
+.f11-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--white); box-shadow: 0 0 0 1px var(--ink-faint), 0 6px 14px -10px rgba(36, 28, 59, 0.4); }
+.f11-icon img { width: 26px; height: 26px; object-fit: contain; }
+/* Wolters Kluwer: the full logo at its natural 599:97 ratio, never cropped or recolored. */
+.f11-icon--wide { width: 100%; height: 48px; padding: 0 10px; border-radius: 12px; }
+.f11-icon--wide img { width: 100%; height: auto; aspect-ratio: 599 / 97; object-fit: contain; }
+.f11-icon--doc svg { width: 24px; height: 24px; fill: none; stroke: var(--purple-deep); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.f11-name { display: grid; gap: 2px; min-width: 0; }
+.f11-name b { font-weight: 400; font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.4375rem); line-height: 1.2; letter-spacing: -0.02em; }
+.f11-name em { font-style: normal; font-size: var(--t-label); color: var(--purple-deep); line-height: 1.4; }
+.f11-use { font-size: var(--t-small); line-height: 1.4; color: var(--grey); }
+.f11-arrow { grid-column: 4; width: 14px; height: 14px; color: var(--grey); justify-self: end; transition: transform 0.3s var(--ease), color 0.3s var(--ease); }
+.f11-row:hover .f11-arrow, .f11-row:focus-visible .f11-arrow { transform: translateX(4px); color: var(--purple-deep); }
+.f11-note { display: block; line-height: 1.6; }
+.f11-note .flag { margin-right: 6px; }
+
+/* Ivan's scroll reveal: each row slides in from the left as it reaches the reading line. JS adds .f11-anim; without JS or with reduced motion the list is static. */
+.f11-anim .f11-row { opacity: 0.18; transform: translateX(-18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), background-color 0.3s var(--ease); }
+.f11-anim .f11-row.is-on, .f11-anim .f11-row:focus-visible { opacity: 1; transform: none; }
+
+@media (max-width: 1023px) {
+  .f11-grid { grid-template-columns: minmax(0, 1fr); }
+  .f11-card { position: static; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: end; gap: clamp(20px, 3vw, 32px); }
+  .f11-plate { aspect-ratio: auto; height: clamp(330px, 40vw, 400px); }
+}
+@media (max-width: 719px) {
+  .f11-card { grid-template-columns: minmax(0, 1fr); }
+  .f11-plate { height: clamp(320px, 88vw, 380px); --ui-k: 3.2; }
+  .f11-row { grid-template-columns: auto minmax(0, 1fr) 16px; grid-template-areas: "i n a" "i u a"; align-items: center; gap: 2px 16px; padding: 16px 4px 16px 0; }
+  .f11-icon { grid-area: i; }
+  .f11-icon--wide { width: 96px; padding: 0 8px; }
+  .f11-name { grid-area: n; }
+  .f11-use { grid-area: u; font-size: var(--t-label); }
+  .f11-arrow { grid-area: a; grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f11-anim .f11-row { opacity: 1; transform: none; transition: none; }
+}
+.f11-note[hidden] { display: none; } /* review note kept in source for reviewers */

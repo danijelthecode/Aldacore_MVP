@@ -1,0 +1,4 @@
+/* 10 Practice areas: same cream as its neighbors (no white band seam). The list is plain text: every item went to the
+   same newcode.ai page, so the single "See every practice area" link carries the click and saves ~23 tab stops. */
+.practice__list span { display: block; padding: 10px 0; border-bottom: 1px solid var(--hairline); font-size: var(--t-small); }
+.solutions .section-note[hidden] { display: none; }

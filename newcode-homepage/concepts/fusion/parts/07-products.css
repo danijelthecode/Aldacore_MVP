@@ -1,0 +1,67 @@
+/* 07 Products. Reuses Danijel's .pcard / .plate / .pview / .ui product UI; layout follows Ivan's #products. */
+/* Follows the capabilities band directly: half the usual top padding so the two do not stack into a cream gap. */
+.f07.band { padding-top: min(var(--band-y), 72px); }
+.f07 { --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-family: var(--font); }
+.f07 h2, .f07 h3 { font-family: inherit; }
+
+/* Ivan's cards have no card chrome: the plate is the card, the text sits on the cream below it. */
+.f07 .pcard { padding: 0; background: none; box-shadow: none; border-radius: 0; gap: 12px; }
+.f07 .pcard > .link-arrow::after { display: none; }
+.f07 .link-arrow { color: var(--ink); align-self: flex-start; }
+.f07 .link-arrow > span { transition: color 0.25s var(--ease); }
+
+.f07-eyebrow { font-size: var(--t-label); line-height: 1.3; color: var(--grey); }
+.f07 h3 { font-weight: var(--w-regular); letter-spacing: -0.025em; line-height: 1.1; color: var(--ink); }
+.f07-desc { color: var(--grey); font-size: var(--t-small); line-height: 1.55; max-width: 34rem; }
+
+/* Nova and Aurora */
+.f07-lead { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: var(--col-gap); align-items: start; margin-top: clamp(40px, 5vw, 72px); }
+.f07 .pcard--large { gap: 0; }
+.f07 .pcard--large .plate { border-radius: var(--radius-xl); }
+.f07-big__body { display: grid; gap: 12px; justify-items: start; padding-top: 20px; }
+.f07-big__body .f07-tabs { margin-bottom: 14px; background: var(--white); box-shadow: 0 0 0 1px var(--ink-faint); }
+.f07 .pcard--large h3 { font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem); }
+.f07-big__body .f07-desc { font-size: 1rem; }
+.f07-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
+.f07-pills li { padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--hairline); font-size: var(--t-label); color: var(--ink); line-height: 1.3; }
+
+/* Autoplay progress under the selected tab (only while autoplay runs). */
+.f07 .pview-tab { position: relative; overflow: hidden; }
+.f07 .pview-tab::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--purple-light); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
+.f07 .is-autoplaying .pview-tab[aria-selected="true"]::after { opacity: 1; animation: f07-progress var(--autoplay, 6000ms) linear both; }
+@keyframes f07-progress { to { transform: scaleX(1); } }
+
+/* No-JS: all views stacked on their photo plates. */
+html:not(.js) #f07-nova .pview { background-image: url("../../assets/plates/meeting-room.webp"); }
+html:not(.js) #f07-aurora .pview { background-image: url("../../assets/plates/window-desk.webp"); }
+
+/* Voyager, Cowork, Word Add In: product UI on lavender plates, never purple. */
+.f07-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin-top: clamp(64px, 8vw, 120px); }
+.f07 .f07-card .plate { aspect-ratio: 4 / 3; margin-bottom: 12px; border-radius: var(--radius-xl); background: var(--lavender); }
+.f07 .f07-card .plate--bleed { padding-bottom: 0; }
+.f07 .f07-card h3 { font-size: clamp(1.5rem, 1.2rem + 0.6vw, 1.875rem); }
+.f07 .f07-card > .link-arrow { margin-top: 4px; }
+.f07-meta a { font-size: var(--t-label); color: var(--grey); transition: color 0.2s var(--ease); }
+.f07-meta a:hover, .f07-meta a:focus-visible { color: var(--purple-deep); }
+
+/* Outlook Add In, Mobile App, Platform overview: text items on a hairline. */
+.f07-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin-top: clamp(56px, 7vw, 104px); }
+.f07-item { display: flex; flex-direction: column; gap: 12px; padding-top: 28px; border-top: 1px solid var(--hairline); }
+.f07-item h3 { font-size: clamp(1.375rem, 1.15rem + 0.5vw, 1.625rem); }
+.f07-item .link-arrow { margin-top: auto; }
+
+@media (max-width: 1023px) {
+  .f07-lead { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .f07-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+  .f07-items { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 719px) {
+  .f07-grid, .f07-items { grid-template-columns: minmax(0, 1fr); }
+  .f07-big__body .f07-tabs { width: 100%; }
+  .f07 .f07-card .plate { aspect-ratio: auto; min-height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f07 .pview-tab::after { display: none; }
+}
+/* Ivan's two lead plates share one height; the UI on them scales with plate width (container units). */
+@media (min-width: 1024px) { .f07 .pcard--large .plate { aspect-ratio: auto; height: clamp(400px, 37vw, 540px); } }

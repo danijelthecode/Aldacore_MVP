@@ -1,0 +1,31 @@
+/* 13 CTA: lavender to cream, ink type, crystal as decoration on the right. The H2 stays below the hero H1 at every width. */
+.f13 {
+  position: relative; isolation: isolate; overflow: hidden; color: var(--ink); font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(60% 70% at 78% 30%, rgba(213, 150, 254, 0.35) 0%, rgba(213, 150, 254, 0) 70%),
+    linear-gradient(180deg, var(--lavender) 0%, var(--lavender) 35%, var(--cream) 100%);
+}
+.f13-inner { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: 32px; min-height: clamp(560px, 62vw, 860px); padding-block: clamp(88px, 9vw, 140px); }
+.f13-copy { position: relative; z-index: 1; display: grid; gap: 24px; justify-items: start; max-width: 36rem; }
+.f13-copy h2 { font-size: clamp(30px, 5.2vw, 80px); line-height: 1; letter-spacing: -0.045em; font-weight: 400; }
+.f13-copy p { font-size: var(--t-lead); line-height: 1.45; color: var(--grey); max-width: 26rem; }
+.f13-btn {
+  display: inline-flex; align-items: center; gap: 14px; min-height: 56px; margin-top: 12px; padding: 0 28px 0 30px; border-radius: 999px;
+  background: var(--ink); color: var(--white); font-size: 1.0625rem; font-weight: 500; line-height: 1; white-space: nowrap;
+  transition: background-color 0.7s cubic-bezier(.16, 1, .3, 1);
+}
+.f13-btn svg { width: 14px; height: 14px; transition: transform 0.25s var(--ease); }
+.f13-btn:hover, .f13-btn:focus-visible { background: var(--purple-deep); }
+.f13-btn:hover svg, .f13-btn:focus-visible svg { transform: translateX(4px); }
+
+.f13-shape { position: relative; justify-self: end; width: min(100%, 640px); aspect-ratio: 1; pointer-events: none; }
+.f13-shape img, .f13-shape video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* The shared pause control is styled for dark bands; on lavender it takes ink. */
+.f13 .f13-toggle { right: max(var(--gutter), env(safe-area-inset-right, 0px)); bottom: 24px; color: var(--ink); background: rgba(36, 28, 59, 0.06); box-shadow: inset 0 0 0 1px rgba(36, 28, 59, 0.24); opacity: 0.85; }
+.f13 .f13-toggle:hover, .f13 .f13-toggle:focus-visible { background: rgba(36, 28, 59, 0.12); opacity: 1; }
+
+@media (max-width: 767px) {
+  .f13-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 8px; padding-block: 56px 88px; }
+  .f13-shape { order: -1; width: min(72vw, 340px); justify-self: end; margin-right: -4vw; }
+}

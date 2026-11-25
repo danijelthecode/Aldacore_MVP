@@ -1,0 +1,115 @@
+/* 04 harness: deep purple particle section. Static stacked layout by default (mobile, reduced motion, no JS);
+   .f04--pin (set by JS at >=768px with motion allowed) turns it into the scroll-pinned WebGL story. */
+.f04 {
+  --f04-ink: #241C3B;
+  --f04-purple: #57068C;
+  --f04-lilac: #D596FE;
+  --f04-cream: #F7F5F0;
+  --f04-pad: clamp(20px, 6vw, 96px);
+  --f04-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  background: var(--f04-cream);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
+}
+.f04 h2, .f04 h3, .f04 p { font-family: inherit; }
+.f04-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-xl, 28px);
+  margin: 0 clamp(8px, 1.2vw, 16px);
+  background:
+    radial-gradient(65% 60% at 68% 45%, rgba(87, 6, 140, 0.22), rgba(87, 6, 140, 0) 72%),
+    #241C3B;
+}
+.f04-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* static particle field: CSS dots, masked into a soft cloud */
+.f04-dots {
+  position: absolute; z-index: -1; pointer-events: none;
+  right: -10%; top: -6%; width: 75%; aspect-ratio: 1;
+  background:
+    radial-gradient(circle, rgba(213, 150, 254, 0.55) 0 0.8px, transparent 1.4px) 0 0 / 9px 9px,
+    radial-gradient(circle, rgba(213, 150, 254, 0.4) 0 0.8px, transparent 1.4px) 4px 5px / 13px 13px;
+  -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+          mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  opacity: 0.55;
+}
+.f04-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; z-index: -1; }
+
+.f04-content { position: relative; padding: clamp(72px, 10vw, 128px) var(--f04-pad); }
+.f04-title {
+  max-width: 13em;
+  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
+  line-height: 1.04; letter-spacing: -0.025em; font-weight: 400;
+  color: #fff;
+}
+.f04-beats { display: grid; gap: 0; margin-top: clamp(40px, 6vw, 72px); max-width: 640px; }
+.f04-beat { padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.f04-num { display: block; font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--f04-lilac); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.f04-beat-title { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 400; color: #fff; }
+.f04-beat-body { margin-top: 14px; max-width: 34em; font-size: 1.0625rem; line-height: 1.6; color: rgba(247, 245, 240, 0.8); }
+.f04-progress { display: none; }
+.f04-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.f04 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- pinned story (JS adds .f04--pin) ---------- */
+.f04--pin .f04-track { height: 420vh; }
+.f04--pin .f04-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.f04--pin .f04-card {
+  position: absolute; inset: 0; margin: 0; border-radius: 0;
+  clip-path: inset(var(--f04-iy, 0px) var(--f04-ix, 0px) var(--f04-iy, 0px) var(--f04-ix, 0px) round var(--f04-r, 0px));
+  will-change: clip-path;
+}
+.f04--pin .f04-dots { transition: opacity 1.2s ease; }
+.f04--gl .f04-dots { opacity: 0; }
+.f04--gl .f04-canvas { display: block; }
+.f04--pin .f04-content { position: absolute; inset: 0; padding: 0; }
+.f04--pin .f04-title {
+  position: absolute; left: var(--f04-pad); top: 50%; max-width: 11em;
+  transform: translateY(-50%); transform-origin: 0 0;
+  font-size: clamp(3rem, 1.5rem + 3.6vw, 5rem);
+  transition: transform 0.9s var(--f04-ease), opacity 0.6s ease, color 0.6s ease;
+}
+.f04--pin.f04--docked .f04-title { transform: translateY(calc(-50vh + 120px)) scale(0.3); color: var(--f04-lilac); }
+.f04--pin .f04-beats { margin: 0; max-width: none; }
+.f04--pin .f04-beat {
+  position: absolute; left: var(--f04-pad); bottom: clamp(110px, 17vh, 170px);
+  width: min(520px, 42vw); padding: 0; border: 0;
+  opacity: 0; transform: translateY(24px); filter: blur(8px);
+  transition: opacity 0.6s ease, transform 0.9s var(--f04-ease), filter 0.6s ease;
+  pointer-events: none;
+}
+.f04--pin .f04-beat.is-active { opacity: 1; transform: none; filter: none; pointer-events: auto; transition-delay: 0.12s; }
+.f04--pin .f04-beat-title { font-size: clamp(2rem, 1.2rem + 2vw, 3.25rem); line-height: 1.06; }
+.f04--pin .f04-beat-body { font-size: 1.125rem; }
+.f04--pin .f04-progress {
+  display: flex; gap: 8px; position: absolute; left: 50%; bottom: clamp(28px, 5vh, 48px); transform: translateX(-50%);
+  transition: opacity 0.5s ease;
+}
+.f04--pin .f04-step { display: grid; align-items: center; width: 56px; height: 32px; border-radius: 6px; }
+.f04-bar { display: block; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
+.f04-fill { display: block; height: 100%; background: var(--f04-lilac); transform-origin: 0 50%; transform: scaleX(var(--f04-p, 0)); }
+.f04-step:hover .f04-bar, .f04-step:focus-visible .f04-bar { background: rgba(255, 255, 255, 0.55); }
+.f04-step[aria-current="step"] .f04-bar { background: rgba(213, 150, 254, 0.35); }
+
+/* phones with motion: the field drifts behind the stacked beats (canvas sticks to the viewport inside the card) */
+.f04--amb .f04-card { overflow: clip; }
+.f04--amb.f04--gl .f04-canvas { position: sticky; top: 0; inset: auto; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; opacity: 0.6; }
+
+/* static version on wide screens (reduced motion): heading left, steps right */
+@media (min-width: 1024px) {
+  .f04:not(.f04--pin) .f04-content { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap, 32px); align-items: start; }
+  .f04:not(.f04--pin) .f04-beats { margin-top: 0; }
+  .f04:not(.f04--pin) .f04-dots { left: -8%; right: auto; top: auto; bottom: -30%; width: 55%; }
+}
+.f04:not(.f04--pin) { padding-bottom: clamp(8px, 1.2vw, 16px); }
+
+@media (max-width: 1023px) {
+  .f04--pin .f04-beat { width: min(460px, 56vw); }
+  .f04--pin.f04--docked .f04-title { transform: translateY(calc(-50vh + 110px)) scale(0.4); }
+}

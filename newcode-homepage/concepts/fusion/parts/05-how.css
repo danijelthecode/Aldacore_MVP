@@ -1,0 +1,130 @@
+/* 05 How Newcode Delivers: Ivan's pinned four-step story (desktop) with stages on cream, lavender and photographic plates.
+   Default (no JS, below 1024px, reduced motion): the four steps stack, each with its own plate. */
+.f05 {
+  --f05-gutter: clamp(20px, 3.3333vw, 48px);
+  --f05-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  background: var(--cream); color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.f05 h2, .f05 h3, .f05 p { font-family: inherit; }
+.f05-pin { max-width: 1440px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) var(--f05-gutter); }
+.f05-title { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--grey); }
+.f05-steps { display: grid; gap: clamp(64px, 9vw, 112px); margin-top: clamp(40px, 6vw, 72px); }
+.f05-step { display: grid; gap: 28px; }
+.f05-num { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em; color: var(--purple-deep); font-variant-numeric: tabular-nums; }
+.f05-word { margin-top: 10px; font-size: clamp(2.5rem, 1.2rem + 4.2vw, 5rem); line-height: 1.08; letter-spacing: -0.045em; font-weight: 400; color: var(--ink); overflow: hidden; padding-bottom: 0.06em; text-wrap: nowrap; }
+.f05-word span { display: block; }
+.f05-body { margin-top: 18px; max-width: 34em; font-size: 1.0625rem; line-height: 1.6; color: var(--grey); }
+
+/* Plates: all four stages sit on Danijel's photographs, so the pinned sequence reads as one panel. */
+.f05-plate { aspect-ratio: 3 / 2; border-radius: var(--radius-xl, 28px); }
+.f05-inner { position: absolute; inset: 0; }
+
+/* Connect: the integration orbit with the Newcode wordmark as the hub. */
+.f05-orbit { position: absolute; left: 50%; top: 47%; height: 78%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.f05-rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); }
+.f05-rings circle { stroke-opacity: 0.16; stroke-width: 0.6; }
+.f05-rings line { stroke-opacity: 0.14; stroke-width: 0.5; }
+.f05-ring { position: absolute; inset: 0; }
+.f05-app { position: absolute; width: 14%; aspect-ratio: 1; translate: -50% -50%;
+  left: calc(50% + 37% * cos(var(--a) * 51.4286deg - 90deg)); top: calc(50% + 37% * sin(var(--a) * 51.4286deg - 90deg)); }
+.f05-app > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 24%; background: var(--white);
+  box-shadow: 0 0 0 1px rgba(36, 28, 59, 0.06), 0 14px 30px -16px rgba(36, 28, 59, 0.45); }
+.f05-app img { width: 52%; height: 52%; object-fit: contain; }
+.f05-hub { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 2.4; transform: translate(-50%, -50%); display: grid; place-items: center;
+  border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px var(--hairline), 0 18px 40px -20px rgba(87, 6, 140, 0.45); }
+.f05-hub svg { width: 68%; height: auto; fill: var(--purple-deep); }
+.f05-mcp { position: absolute; left: 6%; bottom: 7%; display: grid; gap: 6px; line-height: 1; }
+.f05-mcp b { font-size: clamp(2.25rem, 6.4cqw, 5.25rem); font-weight: 400; letter-spacing: -0.04em; color: var(--ink); }
+.f05-mcp span { font-size: 0.875rem; color: var(--grey); }
+@keyframes f05-spin { to { rotate: 360deg; } }
+@keyframes f05-unspin { to { rotate: -360deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .f05.f05-inview .f05-ring { animation: f05-spin 80s linear infinite; }
+  .f05.f05-inview .f05-app > span { animation: f05-unspin 80s linear infinite; }
+  .f05-orbit:hover .f05-ring, .f05-orbit:hover .f05-app > span { animation-play-state: paused; }
+}
+
+/* Contextualize: the Ask Newcode composer. */
+.f05-ask { position: absolute; left: 7%; top: 50%; transform: translateY(-50%); width: min(44em, 86%); padding: 1.1em; display: grid; gap: 1.6em; border-radius: 1.3em; }
+.f05-kb { display: flex; align-items: center; gap: 0.8em; width: fit-content; padding: 0.75em 1.6em 0.75em 0.75em; border-radius: 0.9em; background: var(--white); box-shadow: 0 0 0 1px var(--ui-line), 0 0.6em 1.4em -0.8em rgba(36, 28, 59, 0.35); }
+.f05-kb i { display: grid; place-items: center; width: 2.6em; height: 2.6em; border-radius: 0.7em; background: var(--lavender); color: var(--purple-deep); }
+.f05-kb span { display: grid; line-height: 1.3; }
+.f05-kb b { font-size: 1.15em; }
+.f05-kb small { font-size: 0.95em; color: var(--grey); }
+.f05-ask__ph { font-size: 1.3em; color: var(--grey); padding-left: 0.1em; }
+
+/* Create: the NDA with its tracked change, and the intake list. */
+.f05-nda { position: absolute; left: 6%; top: 9%; width: min(43em, 66%); }
+.f05-files.vig-files { position: absolute; left: auto; right: 5%; top: auto; bottom: 8%; width: min(24em, 44%); padding: 0.5em 0.4em; }
+
+/* Control: the guarded Aurora flow as settings panels. */
+.f05-canvas { left: 5%; top: 8%; width: 56em; height: 36em; max-width: none; }
+.f05-canvas .node { position: absolute; }
+.f05-n-guard { left: 1.6em; top: 13.6em; width: 16em; }
+.f05-n-policies { left: 19.6em; top: 4.4em; width: 14em; }
+.f05-n-agent { left: 38em; top: 6.6em; width: 16em; }
+.f05-n-review { left: 38em; top: 24.6em; width: 16em; }
+
+/* ---------- Pinned story (desktop, JS on, motion allowed): set by 05-how.js ---------- */
+.f05.f05-pinned .f05-track { position: relative; height: 330vh; }
+.f05.f05-pinned .f05-pin { position: sticky; top: 0; height: 100vh; max-width: none; padding: 0; overflow: hidden; }
+.f05.f05-pinned .f05-title { position: absolute; z-index: 5; left: var(--f05-gutter); top: 104px; }
+.f05.f05-pinned .f05-steps { position: absolute; inset: 0; margin: 0; display: block; }
+.f05.f05-pinned .f05-step { position: absolute; inset: 0; display: block; pointer-events: none; }
+.f05.f05-pinned .f05-step.is-active { pointer-events: auto; }
+.f05.f05-pinned .f05-copy { position: absolute; z-index: 4; left: var(--f05-gutter); top: 50%; transform: translateY(-42%); width: calc(46.7vw - var(--f05-gutter) - 40px); max-width: 600px; }
+.f05.f05-pinned .f05-word { font-size: clamp(3rem, 5.4vw, 6rem); }
+.f05.f05-pinned .f05-word span { transform: translateY(110%); }
+.f05.f05-pinned .is-past .f05-word span { transform: translateY(-110%); }
+.f05.f05-pinned .is-active .f05-word span { transform: none; }
+.f05.f05-pinned .f05-num, .f05.f05-pinned .f05-body { opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.35s ease; }
+.f05.f05-pinned .is-active .f05-num, .f05.f05-pinned .is-active .f05-body { opacity: 1; transform: none; transition-duration: 0.6s; transition-delay: 0.3s; }
+.f05.f05-pinned .f05-word span { transition: transform 0.9s var(--f05-ease); }
+/* Stage: bleeds off the right edge like Ivan's panel. The new step wipes up from the bottom over the last one. */
+.f05.f05-pinned .f05-plate { position: absolute; left: 46.7vw; right: -16vw; top: 96px; bottom: 24px; aspect-ratio: auto; z-index: 0; clip-path: inset(100% 0 0 0 round 28px); }
+.f05.f05-pinned .is-prev .f05-plate { z-index: 1; clip-path: inset(0 0 0 0 round 28px); }
+.f05.f05-pinned .is-active .f05-plate { z-index: 2; clip-path: inset(0 0 0 0 round 28px); transition: clip-path 0.9s var(--f05-ease); }
+.f05.f05-pinned .f05-inner { transform-origin: 0 0; transform: scale(1.06); transition: transform 1.4s var(--f05-ease); }
+.f05.f05-pinned .is-active .f05-inner { transform: none; }
+.f05.f05-pinned .f05-orbit { left: 38%; }
+.f05.f05-pinned .f05-ask, .f05.f05-pinned .f05-nda { width: 44em; }
+.f05.f05-pinned .f05-files.vig-files { right: auto; left: 31em; bottom: 7%; width: 22em; }
+.f05.f05-pinned .f05-nda { width: 40em; }
+/* Step buttons: jump to a step's beat. */
+.f05-nav { position: absolute; z-index: 5; left: var(--f05-gutter); bottom: 40px; display: flex; gap: 8px; }
+.f05-nav[hidden] { display: none; }
+.f05-dot { display: grid; gap: 8px; width: 56px; padding: 6px 0; text-align: left; font-size: 0.8125rem; font-weight: 500; color: var(--grey); font-variant-numeric: tabular-nums; }
+.f05-dot i { display: block; height: 2px; border-radius: 2px; background: var(--hairline); transition: background-color 0.3s; }
+.f05-dot:hover { color: var(--ink); }
+.f05-dot[aria-current="step"] { color: var(--purple-deep); }
+.f05-dot[aria-current="step"] i { background: var(--purple-deep); }
+.f05-dot:focus-visible { outline: 2px solid var(--purple-deep); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- Stacked (tablet and phone) ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .f05-plate { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 600px) {
+  .f05-plate { aspect-ratio: 4 / 3.4; }
+  .f05-orbit { height: 72%; top: 44%; }
+  .f05-mcp b { font-size: 2rem; }
+  .f05-mcp span { font-size: 0.8125rem; }
+  .f05-ask { --ui-k: 2.6; width: 88%; left: 6%; }
+  .f05-nda { width: 78%; left: 5%; top: 6%; }
+  .f05-files.vig-files { --ui-k: 2.2; width: 58%; right: 4%; bottom: 5%; }
+  .f05-files li:nth-child(n+5) { display: none; }
+  /* Only the two left panels fit a phone plate; their wire runs to the review step is dropped with it. */
+  /* Phone: Guardrails into Human Review only, at a readable 11px floor. */
+  .f05-canvas { --ui-k: 3; --ui-min: 11px; left: 4%; top: 5%; width: 92%; height: 90%; }
+  .f05-canvas .canvas__bar { display: none; }
+  .f05-n-guard { left: 0.8em; top: 0.8em; width: 62%; }
+  .f05-n-guard > p { display: none; }
+  .f05-canvas .node :is(p, .lbl, .field, .port) { font-size: 11px; }
+  .f05-canvas .node header { font-size: 12.5px; }
+  .f05-n-review { left: auto; right: 0.8em; top: auto; bottom: 0.8em; width: 58%; }
+  .f05-n-policies, .f05-n-agent, .f05-canvas .wires path:not([data-from="f05-fail"]) { display: none; }
+}
+@media (min-width: 1024px) {
+  .f05:not(.f05-pinned) .f05-step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 56px; }
+}
