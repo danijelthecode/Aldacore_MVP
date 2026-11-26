@@ -15,7 +15,7 @@
 .f07-desc { color: var(--grey); font-size: var(--t-small); line-height: 1.55; max-width: 34rem; }
 
 /* Nova and Aurora */
-.f07-lead { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: var(--col-gap); align-items: start; margin-top: clamp(40px, 5vw, 72px); }
+.f07-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6.1%; /* live grid: halves with 6.1% gap */ align-items: start; margin-top: clamp(40px, 5vw, 72px); }
 .f07 .pcard--large { gap: 0; }
 .f07 .pcard--large .plate { border-radius: var(--radius-xl); }
 .f07-big__body { display: grid; gap: 12px; justify-items: start; padding-top: 20px; }

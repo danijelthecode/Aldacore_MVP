@@ -1,2 +1,5 @@
 /* ===== 01-top: Danijel's nav and hero, unchanged; only the Products menu gains an "On this page" column ===== */
 .nav-menu--products .nav-menu__panel { grid-template-columns: repeat(4, minmax(0, 14rem)); }
+/* Header uses the live site's own header gutter (2.4375rem at the 20px root = 48.75px cap; 39px at 1440). */
+.site-header { --gutter-header: clamp(20px, 2.7083vw, 48.75px); }
+.site-header > .wrap { padding-left: max(var(--gutter-header), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter-header), env(safe-area-inset-right, 0px)); }

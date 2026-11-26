@@ -1,13 +1,14 @@
 /* 05 How Newcode Delivers: Ivan's pinned four-step story (desktop) with stages on cream, lavender and photographic plates.
    Default (no JS, below 1024px, reduced motion): the four steps stack, each with its own plate. */
 .f05 {
-  --f05-gutter: clamp(20px, 3.3333vw, 48px);
+  --f05-gutter: clamp(20px, 3.3333vw, 60px);
+  --f05-col: calc((100% - 2 * var(--f05-gutter)) * 0.4695); /* live "halves with 6.1% gap": (1 - 0.061) / 2 of the content width */
   --f05-ease: cubic-bezier(0.76, 0, 0.24, 1);
   background: var(--cream); color: var(--ink);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .f05 h2, .f05 h3, .f05 p { font-family: inherit; }
-.f05-pin { max-width: 1440px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) var(--f05-gutter); }
+.f05-pin { padding: clamp(72px, 10vw, 128px) var(--f05-gutter); }
 .f05-title { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--grey); }
 .f05-steps { display: grid; gap: clamp(64px, 9vw, 112px); margin-top: clamp(40px, 6vw, 72px); }
 .f05-step { display: grid; gap: 28px; }
@@ -68,12 +69,12 @@
 
 /* ---------- Pinned story (desktop, JS on, motion allowed): set by 05-how.js ---------- */
 .f05.f05-pinned .f05-track { position: relative; height: 330vh; }
-.f05.f05-pinned .f05-pin { position: sticky; top: 0; height: 100vh; max-width: none; padding: 0; overflow: hidden; }
+.f05.f05-pinned .f05-pin { position: sticky; top: 0; height: 100vh; padding: 0; overflow: hidden; }
 .f05.f05-pinned .f05-title { position: absolute; z-index: 5; left: var(--f05-gutter); top: 104px; }
 .f05.f05-pinned .f05-steps { position: absolute; inset: 0; margin: 0; display: block; }
 .f05.f05-pinned .f05-step { position: absolute; inset: 0; display: block; pointer-events: none; }
 .f05.f05-pinned .f05-step.is-active { pointer-events: auto; }
-.f05.f05-pinned .f05-copy { position: absolute; z-index: 4; left: var(--f05-gutter); top: 50%; transform: translateY(-42%); width: calc(46.7vw - var(--f05-gutter) - 40px); max-width: 600px; }
+.f05.f05-pinned .f05-copy { position: absolute; z-index: 4; left: var(--f05-gutter); top: 50%; transform: translateY(-42%); width: var(--f05-col); }
 .f05.f05-pinned .f05-word { font-size: clamp(3rem, 5.4vw, 6rem); }
 .f05.f05-pinned .f05-word span { transform: translateY(110%); }
 .f05.f05-pinned .is-past .f05-word span { transform: translateY(-110%); }
@@ -82,12 +83,13 @@
 .f05.f05-pinned .is-active .f05-num, .f05.f05-pinned .is-active .f05-body { opacity: 1; transform: none; transition-duration: 0.6s; transition-delay: 0.3s; }
 .f05.f05-pinned .f05-word span { transition: transform 0.9s var(--f05-ease); }
 /* Stage: bleeds off the right edge like Ivan's panel. The new step wipes up from the bottom over the last one. */
-.f05.f05-pinned .f05-plate { position: absolute; left: 46.7vw; right: -16vw; top: 96px; bottom: 24px; aspect-ratio: auto; z-index: 0; clip-path: inset(100% 0 0 0 round 28px); }
+.f05.f05-pinned .f05-plate { position: absolute; left: calc(100% - var(--f05-gutter) - var(--f05-col)); right: var(--f05-gutter); top: 96px; bottom: 24px; aspect-ratio: auto; z-index: 0; clip-path: inset(100% 0 0 0 round 28px); }
 .f05.f05-pinned .is-prev .f05-plate { z-index: 1; clip-path: inset(0 0 0 0 round 28px); }
 .f05.f05-pinned .is-active .f05-plate { z-index: 2; clip-path: inset(0 0 0 0 round 28px); transition: clip-path 0.9s var(--f05-ease); }
 .f05.f05-pinned .f05-inner { transform-origin: 0 0; transform: scale(1.06); transition: transform 1.4s var(--f05-ease); }
 .f05.f05-pinned .is-active .f05-inner { transform: none; }
-.f05.f05-pinned .f05-orbit { left: 38%; }
+/* the stage now ends on the right margin (no bleed): centre the orbit and size the UI so the Control canvas fills the narrower plate */
+.f05.f05-pinned .f05-plate { --ui-k: 1.6; }
 .f05.f05-pinned .f05-ask, .f05.f05-pinned .f05-nda { width: 44em; }
 .f05.f05-pinned .f05-files.vig-files { right: auto; left: 31em; bottom: 7%; width: 22em; }
 .f05.f05-pinned .f05-nda { width: 40em; }
@@ -126,5 +128,5 @@
   .f05-n-policies, .f05-n-agent, .f05-canvas .wires path:not([data-from="f05-fail"]) { display: none; }
 }
 @media (min-width: 1024px) {
-  .f05:not(.f05-pinned) .f05-step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 56px; }
+  .f05:not(.f05-pinned) .f05-step { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 6.1%; }
 }

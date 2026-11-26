@@ -7,7 +7,8 @@ section.classList.add('f11-anim');
 /* A row lights once its top passes 85% of the viewport and stays lit, so the list never re-hides while reading. */
 var io = new IntersectionObserver(function (entries) {
   entries.forEach(function (e) {
-    if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('is-on'); io.unobserve(e.target); }
+    /* Lighting a row also lights every row above it: a fast scroll can skip a row past the line with no callback. */
+    if (e.isIntersecting || e.boundingClientRect.top < 0) rows.slice(0, rows.indexOf(e.target) + 1).forEach(function (r) { r.classList.add('is-on'); io.unobserve(r); });
   });
 }, { rootMargin: '0px 0px -15% 0px' });
 rows.forEach(function (r) { io.observe(r); });

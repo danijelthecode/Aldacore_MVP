@@ -1,4 +1,4 @@
-.f09 { --f09-gap: clamp(16px, 1.6vw, 28px); max-width: 1440px; margin: 0 auto; padding: clamp(96px, 11vw, 160px) clamp(20px, 3.3333vw, 60px); font-family: "Inter", system-ui, sans-serif; color: #241C3B; }
+.f09 { --f09-gap: clamp(16px, 1.6vw, 28px); padding: clamp(96px, 11vw, 160px) var(--gutter); font-family: "Inter", system-ui, sans-serif; color: #241C3B; }
 .f09-title { max-width: 18ch; font-size: clamp(2.5rem, 4.4vw, 3.5rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.035em; }
 .f09-lede { margin-top: 24px; max-width: 40rem; font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.6; color: #5B5566; }
 .f09-name { display: block; font-size: 16px; color: #241C3B; }
@@ -51,15 +51,12 @@
 .f09-facts dd { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.92); }
 
 @media (min-width: 768px) {
-  .f09-feature { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px var(--f09-gap); }
-  .f09-feature__photo { grid-column: span 5; max-width: none; }
-  .f09-feature__body { grid-column: 6 / 13; }
+  /* Live grid: 15.03% gap split (28.27% | 15.03% | 52.68%). */
+  .f09-feature { grid-template-columns: 28.27% 52.68%; column-gap: 15.03%; }
+  .f09-feature__photo { max-width: none; }
   .f09-voices { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; row-gap: 0; }
   .f09-voice { grid-row: span 2; grid-template-rows: subgrid; }
-  .f09-stories { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-}
-@media (min-width: 1024px) {
-  .f09-feature__photo { grid-column: span 4; }
+  .f09-stories { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6.1%; } /* halves with 6.1% gap */
 }
 @media (max-width: 1023px) and (min-width: 768px) {
   .f09-voice__cap { grid-template-columns: 1fr; }

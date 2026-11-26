@@ -5,3 +5,5 @@ body { background: var(--cream); font-family: "Inter", system-ui, -apple-system,
 /* No underlined text anywhere. */
 a, a:hover, a:focus-visible { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Live newcode.ai grid: no max-width, content spans the viewport minus clamp(20px, 3.3333vw, 60px) each side. */
+:root { --gutter: clamp(20px, 3.3333vw, 60px); --maxw: calc(100vw - 2 * var(--gutter)); }

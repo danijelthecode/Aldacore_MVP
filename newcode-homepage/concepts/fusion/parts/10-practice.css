@@ -2,3 +2,11 @@
    same newcode.ai page, so the single "See every practice area" link carries the click and saves ~23 tab stops. */
 .practice__list span { display: block; padding: 10px 0; border-bottom: 1px solid var(--hairline); font-size: var(--t-small); }
 .solutions .section-note[hidden] { display: none; }
+/* Live grid: 15.03% gap split; first column 28.27% so the second starts at 630 at 1440 like live #solutions. Below 1200 the tabs sit above the panels as before. */
+@media (min-width: 1200px) {
+  .solutions__body { grid-template-columns: minmax(0, 28.27%) minmax(0, 1fr); column-gap: 15.03%; }
+  .solutions__tabs { grid-column: 1; }
+  .solutions__panels { grid-column: 2; }
+}
+/* The panel's text card is cream on cream, so its side padding only pushed the copy off the column line. */
+.solutions .spanel__text { padding-inline: 0; }

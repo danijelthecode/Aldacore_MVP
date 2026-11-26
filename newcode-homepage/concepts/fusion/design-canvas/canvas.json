@@ -1,0 +1,230 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-26T17:30:00Z"
+  },
+  "title": "Newcode Homepage Fusion",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "01 Navbar, hero and logos (Danijel)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Harness.dc.html": {
+      "x": 0,
+      "y": 1120,
+      "w": 1440,
+      "h": 3600,
+      "title": "02 Harness on Ivan's deep purple particle scroll",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "FourCs.dc.html": {
+      "x": 0,
+      "y": 4840,
+      "w": 1440,
+      "h": 3600,
+      "title": "03 The 4 C's (Ivan)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Capabilities.dc.html": {
+      "x": 0,
+      "y": 8560,
+      "w": 1440,
+      "h": 343,
+      "title": "04 Capabilities rotating band (open)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Products.dc.html": {
+      "x": 0,
+      "y": 9023,
+      "w": 1440,
+      "h": 2348,
+      "title": "05 Products (fusion)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Film.dc.html": {
+      "x": 0,
+      "y": 11491,
+      "w": 1440,
+      "h": 900,
+      "title": "06 Full-width film (Ivan)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Customers.dc.html": {
+      "x": 0,
+      "y": 12511,
+      "w": 1440,
+      "h": 2107,
+      "title": "07 Customers (Ivan, adjusted)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Practice.dc.html": {
+      "x": 0,
+      "y": 14738,
+      "w": 1440,
+      "h": 1453,
+      "title": "08 Practice areas (Danijel)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Integrations.dc.html": {
+      "x": 0,
+      "y": 16311,
+      "w": 1440,
+      "h": 1675,
+      "title": "09 MCP 750+ (Ivan interaction, Danijel colors)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Security.dc.html": {
+      "x": 0,
+      "y": 18106,
+      "w": 1440,
+      "h": 551,
+      "title": "10 Security (Ivan)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Cta.dc.html": {
+      "x": 0,
+      "y": 18777,
+      "w": 1440,
+      "h": 899,
+      "title": "11 See Newcode CTA (Ivan)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Footer.dc.html": {
+      "x": 0,
+      "y": 19796,
+      "w": 1440,
+      "h": 1092,
+      "title": "12 Footer (Ivan)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Harness.dc.html",
+    "FourCs.dc.html",
+    "Capabilities.dc.html",
+    "Products.dc.html",
+    "Film.dc.html",
+    "Customers.dc.html",
+    "Practice.dc.html",
+    "Integrations.dc.html",
+    "Security.dc.html",
+    "Cta.dc.html",
+    "Footer.dc.html"
+  ],
+  "notes": {
+    "title": {
+      "x": 0,
+      "y": -320,
+      "text": "Newcode homepage: the agreed fusion of Danijel's and Ivan's versions",
+      "kind": "title1",
+      "maxW": 1440
+    }
+  },
+  "designSystems": []
+}
