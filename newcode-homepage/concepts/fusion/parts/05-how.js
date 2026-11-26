@@ -14,12 +14,10 @@ var active = -1, pinned = false, ticking = false;
 
 function setStep(i) {
   if (i === active) return;
-  var prev = active;
   active = i;
   steps.forEach(function (s, k) {
     s.classList.toggle('is-active', k === i);
     s.classList.toggle('is-past', k < i);
-    s.classList.toggle('is-prev', k === prev);
   });
   dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
 }
@@ -36,7 +34,7 @@ function mode() {
   sec.classList.toggle('f05-pinned', pinned);
   if (nav) nav.hidden = !pinned;
   if (pinned) { active = -1; update(); }
-  else steps.forEach(function (s) { s.classList.remove('is-active', 'is-past', 'is-prev'); });
+  else steps.forEach(function (s) { s.classList.remove('is-active', 'is-past'); });
   drawWires();
 }
 
@@ -75,11 +73,6 @@ function drawWires() {
       path.setAttribute('d', 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C' + (x1 + dx).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + (x2 - dx).toFixed(1) + ' ' + y2.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1));
     });
   });
-}
-
-/* The orbit only turns while the section is on screen. */
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(function (e) { sec.classList.toggle('f05-inview', e[e.length - 1].isIntersecting); }).observe(sec);
 }
 
 function listen(mq) { if (mq.addEventListener) mq.addEventListener('change', mode); else if (mq.addListener) mq.addListener(mode); }
