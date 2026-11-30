@@ -203,79 +203,6 @@ p { text-wrap: pretty; }
 .section-note { margin-top: 28px; }
 .on-plate-flag { position: absolute; left: 12px; bottom: 12px; z-index: 2; }
 
-/* ---------- Header: one floating pill holds wordmark, links and the demo button ---------- */
-.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; height: 0; }
-/* The offset is padding on the wrapper, not a margin on the pill: a margin would collapse through the zero-height header. */
-.site-header > .wrap { padding-top: 14px; }
-.navbar {
-  --nb-gap: clamp(14px, 2vw, 28px);
-  position: relative; display: flex; align-items: center; gap: var(--nb-gap);
-  width: fit-content; max-width: 100%; margin: 0 auto; height: 58px; padding: 0 9px 0 26px;
-  background: var(--white); color: var(--ink); border-radius: 999px; box-shadow: var(--shadow-pill);
-}
-.navbar__logo { display: inline-flex; color: var(--purple-deep); padding: 8px 0; }
-.navbar__logo svg { width: 112px; height: auto; }
-.nav-links { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 28px); font-size: var(--t-small); font-weight: var(--w-medium); }
-.nav-links > li > a, .nav-links > li > button { display: inline-flex; align-items: center; gap: 7px; height: 58px; white-space: nowrap; transition: opacity 0.2s var(--ease); }
-.nav-links > li > a:hover, .nav-links > li > button:hover { opacity: 0.55; }
-.nav-links > li > button[aria-expanded="true"], .nav-links > li > button[aria-expanded="true"]:hover { opacity: 1; color: var(--purple-deep); }
-.nav-links .caret { width: 8px; height: 8px; transition: transform 0.3s var(--ease); }
-.nav-links [aria-expanded="true"] .caret { transform: rotate(180deg); }
-.navbar__cta { max-width: 0; margin-left: calc(var(--nb-gap) * -1); padding-inline: 0; opacity: 0; overflow: hidden; visibility: hidden; transition: max-width 0.45s var(--ease), margin 0.45s var(--ease), padding 0.45s var(--ease), opacity 0.3s var(--ease), visibility 0.45s; }
-.site-header.is-past-hero .navbar__cta { max-width: 190px; margin-left: 0; padding: 0 16px 0 18px; opacity: 1; visibility: visible; }
-.navbar__end { width: 17px; flex: none; margin-left: calc(var(--nb-gap) * -1); transition: width 0.45s var(--ease); }
-.site-header.is-past-hero .navbar__end { width: 0; }
-
-.nav-menu { position: absolute; top: 100%; left: 50%; z-index: 2; width: max-content; max-width: calc(100vw - 32px); padding-top: 12px; opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s; }
-.nav-menu.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-.nav-menu__panel { background: var(--white); border-radius: var(--radius-l); box-shadow: var(--shadow-pill), 0 30px 60px -30px rgba(36, 28, 59, 0.4); padding: 18px; display: grid; gap: 4px 16px; font-size: var(--t-small); font-weight: var(--w-medium); }
-.nav-menu--products .nav-menu__panel { grid-template-columns: repeat(3, minmax(0, 15rem)); }
-.nav-menu--two .nav-menu__panel { grid-template-columns: minmax(0, 15.5rem) minmax(0, 15.5rem); }
-.nav-menu__group { display: grid; gap: 2px; align-content: start; }
-.nav-menu__group .eyebrow { padding: 6px 12px 8px; }
-.nav-menu__panel a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; transition: background-color 0.2s var(--ease); }
-.nav-menu__panel a:hover, .nav-menu__panel a:focus-visible { background: var(--lavender); }
-.nav-menu__panel a b { font-weight: var(--w-medium); display: flex; align-items: center; gap: 8px; }
-.nav-menu__panel a small { font-size: var(--t-label); font-weight: var(--w-regular); color: var(--grey); line-height: 1.35; }
-.nav-menu__panel .tag { padding: 3px 8px; font-size: 0.6875rem; }
-.nav-menu__foot { grid-column: 1 / -1; border-top: 1px solid var(--hairline); margin-top: 8px; padding-top: 8px; }
-.nav-menu__foot a { display: flex; align-items: center; justify-content: space-between; color: var(--purple-deep); }
-.nav-menu__card { align-self: start; border-radius: var(--radius-m); background: var(--cream); }
-.nav-menu__card a { height: 100%; align-content: start; gap: 8px; padding: 16px; }
-.nav-menu__card a b { display: block; font-size: 1.0625rem; line-height: 1.25; letter-spacing: -0.012em; }
-.nav-menu__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--purple-deep); font-size: var(--t-label); }
-.nav-menu__more .arrow { width: 11px; height: 11px; }
-
-.menu-toggle { display: none; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 999px; background: var(--cream); color: var(--ink); font-size: var(--t-small); font-weight: var(--w-medium); }
-.menu-toggle__icon { width: 16px; height: 10px; position: relative; }
-.menu-toggle__icon::before, .menu-toggle__icon::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 0.3s var(--ease), top 0.3s var(--ease); }
-.menu-toggle__icon::before { top: 0; }
-.menu-toggle__icon::after { top: 8.5px; }
-.menu-toggle[aria-expanded="true"] .menu-toggle__icon::before { top: 4px; transform: rotate(45deg); }
-.menu-toggle[aria-expanded="true"] .menu-toggle__icon::after { top: 4px; transform: rotate(-45deg); }
-
-.mobile-menu {
-  position: fixed; inset: 0; z-index: 45; overflow-y: auto; display: flex; flex-direction: column;
-  background: var(--cream); color: var(--ink);
-  padding: 96px max(var(--gutter), env(safe-area-inset-right, 0px)) 0 max(var(--gutter), env(safe-area-inset-left, 0px));
-  opacity: 0; visibility: hidden; transform: translateY(-8px);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
-}
-.mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; }
-.mobile-menu__group { border-top: 1px solid var(--hairline); padding-block: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-.mobile-menu__group .eyebrow { grid-column: 1 / -1; padding-block: 4px 2px; }
-.mobile-menu__group a { display: flex; align-items: center; min-height: 44px; font-size: 1.125rem; letter-spacing: -0.015em; line-height: 1.2; }
-.mobile-menu__cta { position: sticky; bottom: 0; margin-top: auto; padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(247, 245, 240, 0), var(--cream) 30%); }
-.mobile-menu__cta .btn { width: 100%; justify-content: space-between; }
-body.menu-open { overflow: hidden; }
-
-@media (max-width: 1023px) {
-  .site-header__nav, .navbar__cta, .navbar__end { display: none; }
-  .menu-toggle { display: inline-flex; }
-  .site-header > .wrap { padding-top: 10px; }
-  .navbar { width: 100%; justify-content: space-between; height: 56px; padding: 0 6px 0 20px; }
-}
-
 /* ---------- Plates: a photograph with an empty area, UI composited on top ---------- */
 /* Every plate is lit from the left, so every UI shadow falls right and down. */
 .plate { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-xl); background: var(--hairline); container-type: inline-size; margin: 0; }
@@ -1386,131 +1313,216 @@ a, a:hover, a:focus-visible { text-decoration: none; }
 :root { --gutter: clamp(20px, 3.3333vw, 60px); --maxw: calc(100vw - 2 * var(--gutter)); }
 
 /* ===== 01-top ===== */
-/* ===== 01-top: Danijel's nav and hero, unchanged; only the Products menu gains an "On this page" column ===== */
-.nav-menu--products .nav-menu__panel { grid-template-columns: repeat(4, minmax(0, 14rem)); }
-/* Header uses the live site's own header gutter (2.4375rem at the 20px root = 48.75px cap; 39px at 1440). */
-.site-header { --gutter-header: clamp(20px, 2.7083vw, 48.75px); }
-.site-header > .wrap { padding-left: max(var(--gutter-header), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter-header), env(safe-area-inset-right, 0px)); }
+/* ===== 01-top: spread top navigation (Harvey structure, glass on scroll) and the live hero ===== */
+/* build.mjs drops the shared pill header from css/styles.css; everything for the header lives here. */
+
+/* Bar: full bleed, 72px, logo at the left page margin, CTA at the right page margin.
+   Zero height and sticky so the hero below keeps its layout. Theme values are swapped per state below. */
+.site-header {
+  --nav-h: 72px;
+  --nav-fg: var(--white);
+  --nav-glass: rgba(36, 28, 59, 0);
+  --nav-line: rgba(255, 255, 255, 0);
+  --nav-blur: 0px;
+  --nav-cta-bg: var(--white);
+  --nav-cta-fg: var(--purple-deep);
+  --nav-ease: cubic-bezier(0.3, 0.3, 0.3, 1);
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; height: 0;
+}
+/* Scrolled over light content: Harvey's light glass (72% tint, blur 16px) in cream, with a faint ink hairline. */
+.site-header.is-scrolled { --nav-fg: var(--ink); --nav-glass: rgba(247, 245, 240, 0.72); --nav-line: rgba(36, 28, 59, 0.1); --nav-blur: 16px; --nav-cta-bg: var(--purple-deep); --nav-cta-fg: var(--white); }
+/* Scrolled over a dark section: Harvey's dark theme (60% tint, same blur), built from ink. */
+body:not(.menu-open) .site-header.is-scrolled.is-dark:not(.is-open) { --nav-fg: var(--white); --nav-glass: rgba(36, 28, 59, 0.6); --nav-line: rgba(255, 255, 255, 0.12); --nav-cta-bg: var(--white); --nav-cta-fg: var(--purple-deep); }
+/* A dropdown or the mobile sheet is open: the bar turns solid cream, like Harvey's. */
+.site-header.is-open, body.menu-open .site-header { --nav-fg: var(--ink); --nav-glass: var(--cream); --nav-line: rgba(36, 28, 59, 0.1); --nav-blur: 0px; --nav-cta-bg: var(--purple-deep); --nav-cta-fg: var(--white); }
+
+.navbar {
+  position: relative; display: flex; align-items: center;
+  height: var(--nav-h);
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  color: var(--nav-fg);
+  transition: color 0.3s var(--nav-ease);
+}
+/* The glass is its own layer, so the bar never becomes a containing block for the full-width menus. */
+.navbar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--nav-glass);
+  border-bottom: 1px solid var(--nav-line);
+  -webkit-backdrop-filter: blur(var(--nav-blur)); backdrop-filter: blur(var(--nav-blur));
+  transition: background-color 0.3s var(--nav-ease), border-color 0.3s var(--nav-ease), backdrop-filter 0.3s var(--nav-ease), -webkit-backdrop-filter 0.3s var(--nav-ease);
+}
+.navbar :focus-visible { outline-color: currentColor; }
+.navbar__logo { display: inline-flex; flex: none; color: inherit; padding: 8px 0; }
+.navbar__logo svg { width: 112px; height: auto; }
+
+.site-header__nav { margin-left: 16px; }
+.nav-links { display: flex; align-items: center; font-size: 0.875rem; font-weight: var(--w-medium); line-height: 1.3; }
+/* Each item fills the bar's height with 16px each side, so text to text is 32px and the hover never drops between item and menu. */
+.nav-links > li > a, .nav-links > li > button { display: inline-flex; align-items: center; gap: 4px; height: var(--nav-h); padding: 0 16px; white-space: nowrap; transition: opacity 0.2s var(--nav-ease); }
+/* Harvey's logic: the item you are on stays at full strength and its siblings dim, while hovering the row or while a menu is open. */
+.nav-links:hover > li > :is(a, button), .site-header.is-open .nav-links > li > :is(a, button) { opacity: 0.6; }
+.site-header .nav-links > li > :is(a, button):is(:hover, :focus-visible, [aria-expanded="true"]) { opacity: 1; }
+/* Focus: a 32px pill around the label, drawn in the bar's text colour so it holds on the clear, cream and ink states. */
+.nav-links > li > :is(a, button) { position: relative; }
+.nav-links > li > :is(a, button):focus-visible { outline: none; }
+.nav-links > li > :is(a, button):focus-visible::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 32px; margin-top: -16px; border-radius: 6px; box-shadow: 0 0 0 2px currentColor; }
+.nav-links .caret { width: 8px; height: 8px; transition: transform 0.3s var(--nav-ease); }
+.nav-links [aria-expanded="true"] .caret { transform: rotate(180deg); }
+
+.navbar__cta { margin-left: auto; min-height: 36px; padding: 0 14px 0 16px; gap: 8px; font-size: 0.875rem; background: var(--nav-cta-bg); color: var(--nav-cta-fg); }
+.navbar__cta:hover { box-shadow: none; }
+
+/* Dropdowns: Harvey's full-width mega menu. Solid cream under the bar, 1px top hairline, on the page grid. */
+.nav-menu {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.2s var(--nav-ease), visibility 0.2s;
+}
+.nav-menu.is-open { opacity: 1; visibility: visible; }
+.nav-menu__panel {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 22rem)); gap: 8px 80px; align-items: stretch;
+  padding: 32px max(var(--gutter), env(safe-area-inset-right, 0px)) 40px max(var(--gutter), env(safe-area-inset-left, 0px));
+  max-height: calc(100vh - var(--nav-h)); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto;
+  background: var(--cream); color: var(--ink); border-top: 1px solid var(--hairline);
+}
+.nav-menu__group { display: grid; gap: 4px; align-content: start; }
+/* 1px hairline between the columns, full height of the row, centred in the gap. */
+.nav-menu__panel > :nth-child(2) { position: relative; }
+.nav-menu__panel > :nth-child(2)::before { content: ""; position: absolute; top: 0; bottom: 0; left: -40px; border-left: 1px solid var(--hairline); }
+.nav-menu__group .eyebrow { padding-bottom: 8px; color: var(--grey); }
+.nav-menu__panel a { display: grid; gap: 2px; padding: 8px 0; border-radius: 4px; }
+.nav-menu__panel a b { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: var(--w-medium); line-height: 1.3; transition: color 0.2s var(--nav-ease); }
+.nav-menu__panel a small { font-size: 0.875rem; font-weight: var(--w-regular); line-height: 1.4; color: var(--grey); }
+.nav-menu__panel a:hover b { color: var(--purple-deep); }
+.nav-menu__panel :focus-visible { outline-color: var(--purple-deep); outline-offset: 2px; }
+.nav-menu__foot { grid-column: 1 / -1; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+.nav-menu__foot a { display: inline-flex; align-items: center; gap: 8px; padding: 0; }
+.nav-menu__foot a b { color: var(--purple-deep); }
+.nav-menu__foot .arrow, .nav-menu__more .arrow { width: 11px; height: 11px; }
+/* Company: the news card sits in the right column, like Harvey's featured article. */
+.nav-menu__card { align-self: start; background: var(--white); border-radius: var(--radius-m, 12px); }
+.nav-menu__card a { gap: 8px; padding: 20px; }
+.nav-menu__card a b { font-size: 1.0625rem; line-height: 1.25; }
+.nav-menu__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--purple-deep); font-size: 0.8125rem; }
+
+/* Page scrim while a dropdown is open (Harvey: 50% tint, blur 20px). Ink instead of black. */
+.nav-scrim {
+  position: fixed; inset: var(--ribbon-h, 0px) 0 0; z-index: -2; /* starts under the review ribbon */
+  background: rgba(36, 28, 59, 0.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  opacity: 0; visibility: hidden; transition: opacity 0.2s var(--nav-ease), visibility 0.2s;
+}
+.site-header.is-open .nav-scrim { opacity: 1; visibility: visible; }
+
+/* Mobile button: text and two strokes that morph into an X. */
+.menu-toggle { display: none; align-items: center; gap: 10px; height: 44px; margin-left: 12px; margin-right: -4px; padding: 0 4px; color: inherit; font-size: 0.875rem; font-weight: var(--w-medium); }
+.menu-toggle__icon { width: 16px; height: 10px; position: relative; }
+.menu-toggle__icon::before, .menu-toggle__icon::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 0.3s var(--nav-ease), top 0.3s var(--nav-ease); }
+.menu-toggle__icon::before { top: 0; }
+.menu-toggle__icon::after { top: 8.5px; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon::before { top: 4px; transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon::after { top: 4px; transform: rotate(-45deg); }
+
+/* Mobile sheet: the existing full-screen cream sheet, under the bar. */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 45; overflow-y: auto; display: flex; flex-direction: column;
+  background: var(--cream); color: var(--ink);
+  padding: 96px max(var(--gutter), env(safe-area-inset-right, 0px)) 0 max(var(--gutter), env(safe-area-inset-left, 0px));
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+}
+.mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; }
+.mobile-menu__group { border-top: 1px solid var(--hairline); padding-block: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.mobile-menu__group .eyebrow { grid-column: 1 / -1; padding-block: 4px 2px; }
+.mobile-menu__group a { display: flex; align-items: center; min-height: 44px; font-size: 1.125rem; letter-spacing: -0.015em; line-height: 1.2; }
+.mobile-menu__cta { position: sticky; bottom: 0; margin-top: auto; padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(247, 245, 240, 0), var(--cream) 30%); }
+.mobile-menu__cta .btn { width: 100%; justify-content: space-between; }
+body.menu-open { overflow: hidden; }
+
+@media (max-width: 1023px) {
+  .site-header__nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+@media (max-width: 380px) {
+  .navbar__cta .arrow { display: none; }
+}
 
 /* ===== 04-harness ===== */
-/* 04 harness: deep purple particle section. Static stacked layout by default (mobile, reduced motion, no JS);
-   .f04--pin (set by JS at >=768px with motion allowed) turns it into the scroll-pinned WebGL story. */
+/* 04 harness: Ivan's "Constellation" story. Default (phones, no JS): a dark card with the five beats stacked, each with a still of its form.
+   .f04--pin (JS, >=1024px, motion allowed) turns it into the pinned scroll story: the card zooms in, then one WebGL particle field morphs through five forms. */
 .f04 {
-  --f04-ink: #241C3B;
-  --f04-purple: #57068C;
-  --f04-lilac: #D596FE;
-  --f04-cream: #F7F5F0;
   --f04-gutter: clamp(20px, 3.3333vw, 60px);
   --f04-inset: clamp(8px, 1.2vw, 16px);
-  --f04-pad: var(--f04-gutter);
-  --f04-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --f04-x: calc(var(--f04-gutter) - var(--f04-inset)); /* card is inset, so this lands text on the live margin */
+  --f04-lilac: #D596FE;
   position: relative;
-  background: var(--f04-cream);
+  background: var(--cream, #F7F5F0);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #fff;
 }
 .f04 h2, .f04 h3, .f04 p { font-family: inherit; }
+.f04-eyebrow { margin: 0; }
 .f04-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: var(--radius-xl, 28px);
-  margin: 0 var(--f04-inset);
-  background:
-    radial-gradient(65% 60% at 68% 45%, rgba(87, 6, 140, 0.22), rgba(87, 6, 140, 0) 72%),
-    #241C3B;
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: 0 var(--f04-inset); border-radius: 22px;
+  background: radial-gradient(120% 90% at 50% 38%, #241C3B 0%, rgba(36, 28, 59, 0.6) 48%, rgba(36, 28, 59, 0.35) 100%), #000;
+  box-shadow: 0 0 0 1px rgba(36, 28, 59, 0.05);
 }
-.f04-card::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.22) 100%);
+.f04-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.f04-labels, .f04-progress { display: none; }
+
+.f04-eyebrow { font-size: 12px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.18em; color: var(--f04-lilac); }
+.f04-title { margin-top: 20px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
+.f04-body { margin-top: 24px; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.8); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7); }
+
+/* ---------- static (phones, tablets, reduced motion, no JS) ---------- */
+.f04:not(.f04--pin) .f04-beats { padding: 8px calc(var(--f04-gutter) - var(--f04-inset)) 48px; }
+.f04:not(.f04--pin) .f04-beat { padding-top: 40px; }
+.f04:not(.f04--pin) .f04-beat + .f04-beat { border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 40px; }
+.f04:not(.f04--pin) .f04-title { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); line-height: 1.08; }
+.f04:not(.f04--pin) .f04-beat--4 .f04-title { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 3.5rem); }
+.f04-snap { display: none; }
+.f04--snap .f04-snap { display: block; width: 100%; aspect-ratio: 5 / 4; margin-bottom: 24px; }
+/* Phones: the problem field alone reads as an empty box, so beat 0 is text only. */
+@media (max-width: 767px) { .f04--snap .f04-beat--0 .f04-snap { display: none; } }
+/* Wider unpinned (tablet, reduced motion on desktop): still beside its copy. */
+@media (min-width: 768px) {
+  .f04--snap .f04-beat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: center; }
+  .f04--snap .f04-snap { margin-bottom: 0; max-width: 560px; }
 }
 
-/* static particle field: CSS dots, masked into a soft cloud */
-.f04-dots {
-  position: absolute; z-index: -1; pointer-events: none;
-  right: -10%; top: -6%; width: 75%; aspect-ratio: 1;
-  background:
-    radial-gradient(circle, rgba(213, 150, 254, 0.55) 0 0.8px, transparent 1.4px) 0 0 / 9px 9px,
-    radial-gradient(circle, rgba(213, 150, 254, 0.4) 0 0.8px, transparent 1.4px) 4px 5px / 13px 13px;
-  -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
-          mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
-  opacity: 0.55;
-}
-.f04-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; z-index: -1; }
-
-/* the static card is inset from the viewport, so pad by the difference to land text on the live margin */
-.f04-content { position: relative; padding: clamp(72px, 10vw, 128px) calc(var(--f04-gutter) - var(--f04-inset)); }
-.f04-title {
-  max-width: 13em;
-  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
-  line-height: 1.04; letter-spacing: -0.025em; font-weight: 400;
-  color: #fff;
-}
-.f04-beats { display: grid; gap: 0; margin-top: clamp(40px, 6vw, 72px); max-width: 640px; }
-.f04-beat { padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
-.f04-num { display: block; font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--f04-lilac); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
-.f04-beat-title { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 400; color: #fff; }
-.f04-beat-body { margin-top: 14px; max-width: 34em; font-size: 1.0625rem; line-height: 1.6; color: rgba(247, 245, 240, 0.8); }
-.f04-progress { display: none; }
-.f04-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-.f04 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
-
-/* ---------- pinned story (JS adds .f04--pin) ---------- */
-.f04--pin .f04-track { height: 420vh; }
-.f04--pin .f04-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.f04--pin .f04-card {
-  position: absolute; inset: 0; margin: 0; border-radius: 0;
-  clip-path: inset(var(--f04-iy, 0px) var(--f04-ix, 0px) var(--f04-iy, 0px) var(--f04-ix, 0px) round var(--f04-r, 0px));
-  will-change: clip-path;
-}
-.f04--pin .f04-dots { transition: opacity 1.2s ease; }
-.f04--gl .f04-dots { opacity: 0; }
+/* ---------- pinned story ---------- */
+.f04--pin .f04-track { height: 800vh; }
+.f04--pin .f04-sticky { position: sticky; top: 0; height: 100vh; padding: 96px var(--f04-inset) 16px; overflow: hidden; }
+.f04--pin .f04-card { height: 100%; margin: 0; transform-origin: 50% 0; will-change: transform; }
 .f04--gl .f04-canvas { display: block; }
-.f04--pin .f04-content { position: absolute; inset: 0; padding: 0; }
-.f04--pin .f04-title {
-  position: absolute; left: var(--f04-pad); top: 50%; max-width: 11em;
-  transform: translateY(-50%); transform-origin: 0 0;
-  font-size: clamp(3rem, 1.5rem + 3.6vw, 5rem);
-  transition: transform 0.9s var(--f04-ease), opacity 0.6s ease, color 0.6s ease;
+.f04--pin .f04-labels { display: block; position: absolute; inset: 0; pointer-events: none; }
+.f04-label { position: absolute; left: 0; top: 0; width: 0; height: 0; white-space: nowrap; opacity: 0; will-change: transform; }
+.f04-label span {
+  position: absolute; top: 0; left: 12px; transform: translateY(-50%);
+  font-size: 11px; line-height: 1; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 14px #000, 0 0 4px #000;
 }
-.f04--pin.f04--docked .f04-title { transform: translateY(calc(-50vh + 120px)) scale(0.3); color: var(--f04-lilac); }
-.f04--pin .f04-beats { margin: 0; max-width: none; }
-.f04--pin .f04-beat {
-  position: absolute; left: var(--f04-pad); bottom: clamp(110px, 17vh, 170px);
-  width: min(520px, 42vw); padding: 0; border: 0;
-  opacity: 0; transform: translateY(24px); filter: blur(8px);
-  transition: opacity 0.6s ease, transform 0.9s var(--f04-ease), filter 0.6s ease;
-  pointer-events: none;
-}
-.f04--pin .f04-beat.is-active { opacity: 1; transform: none; filter: none; pointer-events: auto; transition-delay: 0.12s; }
-.f04--pin .f04-beat-title { font-size: clamp(2rem, 1.2rem + 2vw, 3.25rem); line-height: 1.06; }
-.f04--pin .f04-beat-body { font-size: 1.125rem; }
-.f04--pin .f04-progress {
-  display: flex; gap: 8px; position: absolute; left: 50%; bottom: clamp(28px, 5vh, 48px); transform: translateX(-50%);
-  transition: opacity 0.5s ease;
-}
-.f04--pin .f04-step { display: grid; align-items: center; width: 56px; height: 32px; border-radius: 6px; }
-.f04-bar { display: block; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
-.f04-fill { display: block; height: 100%; background: var(--f04-lilac); transform-origin: 0 50%; transform: scaleX(var(--f04-p, 0)); }
-.f04-step:hover .f04-bar, .f04-step:focus-visible .f04-bar { background: rgba(255, 255, 255, 0.55); }
-.f04-step[aria-current="step"] .f04-bar { background: rgba(213, 150, 254, 0.35); }
+.f04-label.is-left span { left: auto; right: 12px; }
+.f04-label.is-below span { left: 0; top: 16px; transform: translateX(-50%); }
 
-/* phones with motion: the field drifts behind the stacked beats (canvas sticks to the viewport inside the card) */
-.f04--amb .f04-card { overflow: clip; }
-.f04--amb.f04--gl .f04-canvas { position: sticky; top: 0; inset: auto; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; opacity: 0.6; }
-
-/* static version on wide screens (reduced motion): heading left, steps right */
-@media (min-width: 1024px) {
-  .f04:not(.f04--pin) .f04-content { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6.1%; align-items: start; }
-  .f04:not(.f04--pin) .f04-beats { margin-top: 0; }
-  .f04:not(.f04--pin) .f04-dots { left: -8%; right: auto; top: auto; bottom: -30%; width: 55%; }
+.f04--pin .f04-beat { position: absolute; left: var(--f04-x); opacity: 0; pointer-events: none; }
+.f04--pin .f04-beat--0 { bottom: 12%; max-width: min(640px, 86%); opacity: 1; }
+.f04--pin .f04-beat--mid { top: 50%; max-width: min(384px, 30%); transform: translateY(-50%); }
+.f04--pin .f04-beat--4 { bottom: 9%; max-width: min(480px, 44%); }
+.f04--pin .f04-title--0 { font-size: clamp(35px, 4.4vw, 70px); }
+.f04--pin .f04-beat--mid .f04-title { font-size: clamp(30px, 3.2vw, 51px); }
+.f04--pin .f04-beat--4 .f04-title { font-size: clamp(32px, 3.6vw, 58px); }
+.f04--pin .f04-beat--0 .f04-text { max-width: none; }
+.f04--pin .f04-beat--0 .f04-body { max-width: 28rem; }
+/* scrim behind each block so text holds AA over the brightest particles */
+.f04--pin .f04-text { position: relative; }
+.f04--pin .f04-text::before {
+  content: ""; position: absolute; z-index: -1; inset: -30% -18%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.36) 55%, transparent);
 }
-.f04:not(.f04--pin) { padding-bottom: clamp(8px, 1.2vw, 16px); }
-
-@media (max-width: 1023px) {
-  .f04--pin .f04-beat { width: min(460px, 56vw); }
-  .f04--pin.f04--docked .f04-title { transform: translateY(calc(-50vh + 110px)) scale(0.4); }
-}
+.f04--pin .f04-progress { display: block; position: absolute; left: 50%; bottom: 20px; width: 128px; height: 1px; margin-left: -64px; background: rgba(255, 255, 255, 0.15); }
+.f04-progress i { display: block; height: 100%; background: var(--f04-lilac); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* ===== 05-how ===== */
 /* 05 How Newcode Delivers: Ivan's pinned four-step story (desktop). Each step shows one app window in the same flat 4:3 frame.

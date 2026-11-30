@@ -9,23 +9,19 @@
   var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
 
-  /* ---------- Header: the demo button joins the pill once the hero has passed ---------- */
-  var header = $('.site-header');
+  /* ---------- Header: transparent over the hero at the top, glass once scrolled, dark glass over dark sections ---------- */
   var hero = $('.hero');
-  var heroAction = hero ? $('.btn', hero) : null;
+  var header = $('.site-header');
+  var bar = $('.navbar');
+  var darkSel = '.on-dark, .f04-card, .f09-story--dark';
   function updateHeader() {
-    /* The pill's button takes over once the hero's own button has left the screen, so one is always in reach and never two. */
-    var mark = heroAction || hero;
-    if (header && mark) header.classList.toggle('is-past-hero', mark.getBoundingClientRect().bottom < 0);
-    /* data-autohide: past the hero the pill slides away while scrolling down and returns on the way up. */
-    if (header && header.hasAttribute('data-autohide')) {
-      var y = window.scrollY;
-      header.classList.toggle('is-hidden', header.classList.contains('is-past-hero') && y > lastY + 2 && !header.contains(doc.activeElement));
-      if (y < lastY - 2) header.classList.remove('is-hidden');
-      lastY = y;
-    }
+    if (!header || !bar) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 100);
+    /* Sample the bar's center point, so a half-width dark card beside cream does not darken the whole bar. */
+    var r = bar.getBoundingClientRect(), y = (r.top + r.bottom) / 2, x = (r.left + r.right) / 2;
+    header.classList.toggle('is-dark', $$(darkSel).some(function (el) { var b = el.getBoundingClientRect(); return b.top <= y && b.bottom >= y && b.left <= x && b.right >= x; }));
   }
-  var lastY = window.scrollY;
+  updateHeader();
   /* The review ribbon sits above the hero. Subtract it so the first screen holds what the live hero holds. */
   var ribbon = $('.proto-ribbon');
   function setRibbonHeight() { root.style.setProperty('--ribbon-h', (ribbon ? ribbon.offsetHeight : 0) + 'px'); }
@@ -40,7 +36,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
 
-  /* ---------- Dropdown menus in the navigation pill ---------- */
+  /* ---------- Dropdown menus (full-width panels under the bar) ---------- */
   var menuButtons = $$('[data-menu-button]');
   function closeMenus(except) {
     menuButtons.forEach(function (btn) {
@@ -49,7 +45,9 @@
       var menu = doc.getElementById(btn.getAttribute('aria-controls'));
       if (menu) menu.classList.remove('is-open');
     });
+    syncOpen();
   }
+  function syncOpen() { if (header) header.classList.toggle('is-open', menuButtons.some(function (b) { return b.getAttribute('aria-expanded') === 'true'; })); }
   menuButtons.forEach(function (btn) {
     var item = btn.parentElement;
     var menu = doc.getElementById(btn.getAttribute('aria-controls'));
@@ -58,9 +56,9 @@
     function open() {
       clearTimeout(timer);
       if (btn.getAttribute('aria-expanded') === 'true') return;
-      closeMenus(btn); btn.setAttribute('aria-expanded', 'true'); menu.classList.add('is-open'); openedAt = Date.now();
+      closeMenus(btn); btn.setAttribute('aria-expanded', 'true'); menu.classList.add('is-open'); openedAt = Date.now(); syncOpen();
     }
-    function close() { btn.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open'); }
+    function close() { btn.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open'); syncOpen(); }
     btn.addEventListener('click', function () {
       /* A click that follows the hover that just opened the menu keeps it open. */
       if (btn.getAttribute('aria-expanded') === 'true' && Date.now() - openedAt > 400) close(); else open();
@@ -85,7 +83,6 @@
   function setMobileMenu(open) {
     if (!mobileToggle || !mobileMenu) return;
     mobileToggle.setAttribute('aria-expanded', String(open));
-    var bar = $('.navbar');
     if (open && bar) mobileMenu.style.paddingTop = Math.round(bar.getBoundingClientRect().bottom + 14) + 'px';
     mobileMenu.classList.toggle('is-open', open);
     doc.body.classList.toggle('menu-open', open);

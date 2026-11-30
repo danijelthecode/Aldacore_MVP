@@ -1,118 +1,75 @@
-/* 04 harness: deep purple particle section. Static stacked layout by default (mobile, reduced motion, no JS);
-   .f04--pin (set by JS at >=768px with motion allowed) turns it into the scroll-pinned WebGL story. */
+/* 04 harness: Ivan's "Constellation" story. Default (phones, no JS): a dark card with the five beats stacked, each with a still of its form.
+   .f04--pin (JS, >=1024px, motion allowed) turns it into the pinned scroll story: the card zooms in, then one WebGL particle field morphs through five forms. */
 .f04 {
-  --f04-ink: #241C3B;
-  --f04-purple: #57068C;
-  --f04-lilac: #D596FE;
-  --f04-cream: #F7F5F0;
   --f04-gutter: clamp(20px, 3.3333vw, 60px);
   --f04-inset: clamp(8px, 1.2vw, 16px);
-  --f04-pad: var(--f04-gutter);
-  --f04-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --f04-x: calc(var(--f04-gutter) - var(--f04-inset)); /* card is inset, so this lands text on the live margin */
+  --f04-lilac: #D596FE;
   position: relative;
-  background: var(--f04-cream);
+  background: var(--cream, #F7F5F0);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #fff;
 }
 .f04 h2, .f04 h3, .f04 p { font-family: inherit; }
+.f04-eyebrow { margin: 0; }
 .f04-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: var(--radius-xl, 28px);
-  margin: 0 var(--f04-inset);
-  background:
-    radial-gradient(65% 60% at 68% 45%, rgba(87, 6, 140, 0.22), rgba(87, 6, 140, 0) 72%),
-    #241C3B;
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: 0 var(--f04-inset); border-radius: 22px;
+  background: radial-gradient(120% 90% at 50% 38%, #241C3B 0%, rgba(36, 28, 59, 0.6) 48%, rgba(36, 28, 59, 0.35) 100%), #000;
+  box-shadow: 0 0 0 1px rgba(36, 28, 59, 0.05);
 }
-.f04-card::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.22) 100%);
+.f04-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.f04-labels, .f04-progress { display: none; }
+
+.f04-eyebrow { font-size: 12px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.18em; color: var(--f04-lilac); }
+.f04-title { margin-top: 20px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
+.f04-body { margin-top: 24px; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.8); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7); }
+
+/* ---------- static (phones, tablets, reduced motion, no JS) ---------- */
+.f04:not(.f04--pin) .f04-beats { padding: 8px calc(var(--f04-gutter) - var(--f04-inset)) 48px; }
+.f04:not(.f04--pin) .f04-beat { padding-top: 40px; }
+.f04:not(.f04--pin) .f04-beat + .f04-beat { border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 40px; }
+.f04:not(.f04--pin) .f04-title { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); line-height: 1.08; }
+.f04:not(.f04--pin) .f04-beat--4 .f04-title { font-size: clamp(2.2rem, 1.4rem + 3.6vw, 3.5rem); }
+.f04-snap { display: none; }
+.f04--snap .f04-snap { display: block; width: 100%; aspect-ratio: 5 / 4; margin-bottom: 24px; }
+/* Phones: the problem field alone reads as an empty box, so beat 0 is text only. */
+@media (max-width: 767px) { .f04--snap .f04-beat--0 .f04-snap { display: none; } }
+/* Wider unpinned (tablet, reduced motion on desktop): still beside its copy. */
+@media (min-width: 768px) {
+  .f04--snap .f04-beat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: center; }
+  .f04--snap .f04-snap { margin-bottom: 0; max-width: 560px; }
 }
 
-/* static particle field: CSS dots, masked into a soft cloud */
-.f04-dots {
-  position: absolute; z-index: -1; pointer-events: none;
-  right: -10%; top: -6%; width: 75%; aspect-ratio: 1;
-  background:
-    radial-gradient(circle, rgba(213, 150, 254, 0.55) 0 0.8px, transparent 1.4px) 0 0 / 9px 9px,
-    radial-gradient(circle, rgba(213, 150, 254, 0.4) 0 0.8px, transparent 1.4px) 4px 5px / 13px 13px;
-  -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
-          mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
-  opacity: 0.55;
-}
-.f04-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; z-index: -1; }
-
-/* the static card is inset from the viewport, so pad by the difference to land text on the live margin */
-.f04-content { position: relative; padding: clamp(72px, 10vw, 128px) calc(var(--f04-gutter) - var(--f04-inset)); }
-.f04-title {
-  max-width: 13em;
-  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
-  line-height: 1.04; letter-spacing: -0.025em; font-weight: 400;
-  color: #fff;
-}
-.f04-beats { display: grid; gap: 0; margin-top: clamp(40px, 6vw, 72px); max-width: 640px; }
-.f04-beat { padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
-.f04-num { display: block; font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--f04-lilac); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
-.f04-beat-title { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 400; color: #fff; }
-.f04-beat-body { margin-top: 14px; max-width: 34em; font-size: 1.0625rem; line-height: 1.6; color: rgba(247, 245, 240, 0.8); }
-.f04-progress { display: none; }
-.f04-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-.f04 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
-
-/* ---------- pinned story (JS adds .f04--pin) ---------- */
-.f04--pin .f04-track { height: 420vh; }
-.f04--pin .f04-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.f04--pin .f04-card {
-  position: absolute; inset: 0; margin: 0; border-radius: 0;
-  clip-path: inset(var(--f04-iy, 0px) var(--f04-ix, 0px) var(--f04-iy, 0px) var(--f04-ix, 0px) round var(--f04-r, 0px));
-  will-change: clip-path;
-}
-.f04--pin .f04-dots { transition: opacity 1.2s ease; }
-.f04--gl .f04-dots { opacity: 0; }
+/* ---------- pinned story ---------- */
+.f04--pin .f04-track { height: 800vh; }
+.f04--pin .f04-sticky { position: sticky; top: 0; height: 100vh; padding: 96px var(--f04-inset) 16px; overflow: hidden; }
+.f04--pin .f04-card { height: 100%; margin: 0; transform-origin: 50% 0; will-change: transform; }
 .f04--gl .f04-canvas { display: block; }
-.f04--pin .f04-content { position: absolute; inset: 0; padding: 0; }
-.f04--pin .f04-title {
-  position: absolute; left: var(--f04-pad); top: 50%; max-width: 11em;
-  transform: translateY(-50%); transform-origin: 0 0;
-  font-size: clamp(3rem, 1.5rem + 3.6vw, 5rem);
-  transition: transform 0.9s var(--f04-ease), opacity 0.6s ease, color 0.6s ease;
+.f04--pin .f04-labels { display: block; position: absolute; inset: 0; pointer-events: none; }
+.f04-label { position: absolute; left: 0; top: 0; width: 0; height: 0; white-space: nowrap; opacity: 0; will-change: transform; }
+.f04-label span {
+  position: absolute; top: 0; left: 12px; transform: translateY(-50%);
+  font-size: 11px; line-height: 1; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 14px #000, 0 0 4px #000;
 }
-.f04--pin.f04--docked .f04-title { transform: translateY(calc(-50vh + 120px)) scale(0.3); color: var(--f04-lilac); }
-.f04--pin .f04-beats { margin: 0; max-width: none; }
-.f04--pin .f04-beat {
-  position: absolute; left: var(--f04-pad); bottom: clamp(110px, 17vh, 170px);
-  width: min(520px, 42vw); padding: 0; border: 0;
-  opacity: 0; transform: translateY(24px); filter: blur(8px);
-  transition: opacity 0.6s ease, transform 0.9s var(--f04-ease), filter 0.6s ease;
-  pointer-events: none;
-}
-.f04--pin .f04-beat.is-active { opacity: 1; transform: none; filter: none; pointer-events: auto; transition-delay: 0.12s; }
-.f04--pin .f04-beat-title { font-size: clamp(2rem, 1.2rem + 2vw, 3.25rem); line-height: 1.06; }
-.f04--pin .f04-beat-body { font-size: 1.125rem; }
-.f04--pin .f04-progress {
-  display: flex; gap: 8px; position: absolute; left: 50%; bottom: clamp(28px, 5vh, 48px); transform: translateX(-50%);
-  transition: opacity 0.5s ease;
-}
-.f04--pin .f04-step { display: grid; align-items: center; width: 56px; height: 32px; border-radius: 6px; }
-.f04-bar { display: block; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
-.f04-fill { display: block; height: 100%; background: var(--f04-lilac); transform-origin: 0 50%; transform: scaleX(var(--f04-p, 0)); }
-.f04-step:hover .f04-bar, .f04-step:focus-visible .f04-bar { background: rgba(255, 255, 255, 0.55); }
-.f04-step[aria-current="step"] .f04-bar { background: rgba(213, 150, 254, 0.35); }
+.f04-label.is-left span { left: auto; right: 12px; }
+.f04-label.is-below span { left: 0; top: 16px; transform: translateX(-50%); }
 
-/* phones with motion: the field drifts behind the stacked beats (canvas sticks to the viewport inside the card) */
-.f04--amb .f04-card { overflow: clip; }
-.f04--amb.f04--gl .f04-canvas { position: sticky; top: 0; inset: auto; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; opacity: 0.6; }
-
-/* static version on wide screens (reduced motion): heading left, steps right */
-@media (min-width: 1024px) {
-  .f04:not(.f04--pin) .f04-content { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6.1%; align-items: start; }
-  .f04:not(.f04--pin) .f04-beats { margin-top: 0; }
-  .f04:not(.f04--pin) .f04-dots { left: -8%; right: auto; top: auto; bottom: -30%; width: 55%; }
+.f04--pin .f04-beat { position: absolute; left: var(--f04-x); opacity: 0; pointer-events: none; }
+.f04--pin .f04-beat--0 { bottom: 12%; max-width: min(640px, 86%); opacity: 1; }
+.f04--pin .f04-beat--mid { top: 50%; max-width: min(384px, 30%); transform: translateY(-50%); }
+.f04--pin .f04-beat--4 { bottom: 9%; max-width: min(480px, 44%); }
+.f04--pin .f04-title--0 { font-size: clamp(35px, 4.4vw, 70px); }
+.f04--pin .f04-beat--mid .f04-title { font-size: clamp(30px, 3.2vw, 51px); }
+.f04--pin .f04-beat--4 .f04-title { font-size: clamp(32px, 3.6vw, 58px); }
+.f04--pin .f04-beat--0 .f04-text { max-width: none; }
+.f04--pin .f04-beat--0 .f04-body { max-width: 28rem; }
+/* scrim behind each block so text holds AA over the brightest particles */
+.f04--pin .f04-text { position: relative; }
+.f04--pin .f04-text::before {
+  content: ""; position: absolute; z-index: -1; inset: -30% -18%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.36) 55%, transparent);
 }
-.f04:not(.f04--pin) { padding-bottom: clamp(8px, 1.2vw, 16px); }
-
-@media (max-width: 1023px) {
-  .f04--pin .f04-beat { width: min(460px, 56vw); }
-  .f04--pin.f04--docked .f04-title { transform: translateY(calc(-50vh + 110px)) scale(0.4); }
-}
+.f04--pin .f04-progress { display: block; position: absolute; left: 50%; bottom: 20px; width: 128px; height: 1px; margin-left: -64px; background: rgba(255, 255, 255, 0.15); }
+.f04-progress i { display: block; height: 100%; background: var(--f04-lilac); transform-origin: 0 50%; transform: scaleX(0); }
