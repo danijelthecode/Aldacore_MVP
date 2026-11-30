@@ -1726,63 +1726,73 @@ body.menu-open { overflow: hidden; }
 }
 
 /* ===== 06-capabilities ===== */
-/* 06 Capabilities band (candidate): "Silk field". Full bleed, straight edges into cream. Ground is ink mixed halfway to black.
-   Default (no JS, reduced motion): the first capability large and still, the other eleven as a quiet wrapped list.
-   JS with motion allowed: one phrase at a time over the live shader, with a Pause button. */
-.f06 { --gutter-live: clamp(20px, 3.3333vw, 60px);
-  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(560px, 80vh, 840px);
-  background: #120E1E; color: #FFFFFF; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-/* Pre-rendered 2x frame of the shader (t = 38): no WebGL, no JS, and the moment before the shader compiles. */
-.f06-still { position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background: #120E1E url("../../assets/textures/f06-silk-1440.webp") right bottom / cover no-repeat; }
-.f06-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1); }
-.f06.is-gl .f06-canvas { opacity: 1; }
+/* 06 Capabilities band: "Crystal macro".
+   The hero's own ground (same gradient, same flip, same grain) with the brand crystal brought close: about 2.8x the hero's
+   size, so only its leading faces and one lit edge cross the band, bleeding off right and bottom. The film runs at a third
+   of the hero's speed; the moving light on the faces is the only motion besides the phrase. */
+.f06 { --g: clamp(20px, 3.3333vw, 60px);
+  --cs: clamp(900px, 94vw, 1560px);           /* crystal box, square; about 2.2x the hero's crystal, never upscaled past the 1250px film by much */
+  --vx: 60%; --vy: 60%;                        /* where the crystal's leading (left) vertex lands in the band */
+  position: relative; isolation: isolate; overflow: hidden; height: clamp(640px, 48.6vw, 760px);
+  background: #57068C; color: #FFFFFF; }
+.f06-ground { position: absolute; inset: 0; z-index: -4; overflow: hidden; }
+.f06-ground::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(87, 6, 140, 0.5), rgba(87, 6, 140, 0.18) 40%, rgba(87, 6, 140, 0) 62%); }
+.f06-ground img { position: absolute; top: -15.75%; left: 0; width: 114.31%; min-width: 100%; height: 115.75%; object-fit: cover; transform: scaleY(-1); }
+.f06-crystal { position: absolute; z-index: -3; width: var(--cs); height: var(--cs);
+  left: calc(var(--vx) - var(--cs) * 0.052); top: calc(var(--vy) - var(--cs) * 0.472); pointer-events: none; }
+.f06-crystal img, .f06-crystal video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.f06-crystal video { opacity: 0; }
+.f06-crystal.is-film video { opacity: 1; }
+.f06-crystal.is-film img { opacity: 0; transition: opacity 0s 0.1s; }
+/* Shallow focus: the far, lower right part of the crystal goes soft; the leading edge near the phrase stays sharp. */
+.f06-dof { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(60% 60% at 104% 108%, #000 20%, transparent 70%); mask-image: radial-gradient(60% 60% at 104% 108%, #000 20%, transparent 70%); }
+.f06-grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: overlay; opacity: 0.32;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.4' intercept='-1.2'/%3E%3CfeFuncG type='linear' slope='3.4' intercept='-1.2'/%3E%3CfeFuncB type='linear' slope='3.4' intercept='-1.2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 240px 240px; }
 
-.f06-wrap { position: relative; flex: 1; display: flex; flex-direction: column; padding: clamp(96px, 13vh, 148px) var(--gutter-live) clamp(112px, 14vh, 140px); }
-.f06-title { width: fit-content; font-family: inherit; font-size: clamp(1.125rem, 0.9rem + 0.75vw, 1.625rem); font-weight: 400; line-height: 1.25; letter-spacing: -0.015em; color: rgba(241, 233, 250, 0.76); }
+.f06-wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--g); }
+.f06-title { font-size: clamp(1.125rem, 0.9rem + 0.75vw, 1.625rem); font-weight: 400; line-height: 1.25; letter-spacing: -0.015em; color: rgba(241, 233, 250, 0.82); }
 .f06-nb { white-space: nowrap; }
-
-/* Static list. Separators are dots in the column gap; a dot that would lead a wrapped line falls left of the list box and is clipped
-   (only the left side is clipped, so the large first phrase may run wider than the quiet list). */
 .f06-list { display: flex; flex-wrap: wrap; column-gap: 28px; row-gap: 8px; max-width: min(100%, 40rem); margin-top: clamp(10px, 1.4vw, 22px); clip-path: inset(-50vh -100vw -50vh 0);
-  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem); line-height: 1.35; letter-spacing: -0.01em; color: rgba(241, 233, 250, 0.76); }
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem); line-height: 1.35; letter-spacing: -0.01em; color: rgba(241, 233, 250, 0.82); }
 .f06-item { position: relative; }
-.f06-item::before { content: ""; position: absolute; left: -16px; top: calc(0.675em - 2px); width: 4px; height: 4px; border-radius: 50%; background: rgba(213, 150, 254, 0.75); }
-.f06-item:first-child { flex-basis: 100%; margin-bottom: clamp(16px, 2vw, 28px); padding-bottom: 0.06em; color: #FFFFFF; }
-.f06-item:first-child, .f06-rot { font-size: clamp(3rem, 1.4rem + 6.4vw, 9rem); font-weight: 420; line-height: 0.98; letter-spacing: -0.045em; }
-
-/* Rotating phrase: the list stacked in one grid cell. Each phrase keeps its own height, so the shader can anchor to the real text. */
-.f06-rot { display: none; max-width: 8em; margin-top: clamp(10px, 1.4vw, 22px); color: #FFFFFF; }
+.f06-item::before { content: ""; position: absolute; left: -16px; top: calc(0.675em - 2px); width: 4px; height: 4px; border-radius: 50%; background: rgba(213, 150, 254, 0.8); }
+.f06-item:first-child { flex-basis: 100%; margin-bottom: clamp(16px, 2vw, 28px); color: #FFFFFF; }
+.f06-item:first-child, .f06-rot { font-size: clamp(3rem, 1.4rem + 6vw, 8.5rem); font-weight: 420; line-height: 0.98; letter-spacing: -0.045em; }
+.f06-rot { display: none; max-width: 7.6em; min-height: 1.96em; margin-top: clamp(10px, 1.4vw, 22px); color: #FFFFFF; }
 .f06.is-run .f06-rot { display: grid; }
-.f06.is-run .f06-list { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.f06.is-run .f06-list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .f06-ph { grid-area: 1 / 1; align-self: start; opacity: 0; padding-bottom: 0.14em; margin-bottom: -0.14em; text-wrap: balance; }
 .f06-ph.is-on { opacity: 1; }
 .f06-ph .w { display: inline-block; white-space: nowrap; }
-/* Outgoing: the whole word fades with a slight blur. Incoming: 80 ms later, a feathered wipe left to right with a small rise, no blur. */
 .f06-ph.is-out { opacity: 0; filter: blur(4px); transition: opacity 0.22s cubic-bezier(0.4, 0, 1, 1), filter 0.22s cubic-bezier(0.4, 0, 1, 1); }
 .f06-ph.is-in { -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
-  -webkit-mask-size: 250% 100%; mask-size: 250% 100%; animation: f06-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  -webkit-mask-size: 250% 100%; mask-size: 250% 100%; animation: f06-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
 @keyframes f06-in { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; transform: translateY(0.04em); } to { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; } }
 
-/* Pause: bottom right on the grid margin, in the band's clear corner. 44px target, lavender ring on focus. */
-.f06-pause { position: absolute; right: var(--gutter-live); bottom: clamp(20px, 3.4vh, 32px); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 16px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(241, 233, 250, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 0.8125rem; font-weight: 500; line-height: 1; letter-spacing: -0.005em; transition: box-shadow 0.2s, background-color 0.2s; }
+.f06-pause { position: absolute; right: var(--g); bottom: clamp(20px, 3.4vh, 32px); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 16px; border-radius: 999px;
+  background: rgba(36, 28, 59, 0.55); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(241, 233, 250, 0.3);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 0.8125rem; font-weight: 500; line-height: 1; transition: background-color 0.2s; }
 .f06-pause[hidden] { display: none; }
-.f06-pause:hover { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(241, 233, 250, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
-.f06-pause:focus-visible { outline: 2px solid #F1E9FA; outline-offset: 3px; border-radius: 999px; }
+.f06-pause:hover { background: rgba(36, 28, 59, 0.72); }
+.f06-pause:focus-visible { outline: 2px solid #F1E9FA; outline-offset: 3px; }
 .f06-pause svg { width: 12px; height: 12px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .f06-i-play, .f06-pause[data-paused="true"] .f06-i-pause { display: none; }
 .f06-pause[data-paused="true"] .f06-i-play { display: block; }
 
 @media (max-width: 767px) {
-  .f06 { min-height: clamp(560px, 80vh, 760px); min-height: clamp(560px, 80svh, 760px); }
-  .f06-still { background-image: url("../../assets/textures/f06-silk-390.webp"); }
-  .f06-item:first-child, .f06-rot { max-width: none; font-size: clamp(2.5rem, 12.2vw, 3.75rem); line-height: 1.02; letter-spacing: -0.035em; }
-  /* Static list is long on a phone: extra room under it so the still frame still shows the fold. */
-  .f06:not(.is-run) .f06-wrap { padding-bottom: 380px; }
+  .f06 { height: auto; min-height: 720px; --cs: 700px; --vx: 26%; --vy: calc(100% - 175px); }
+  .f06-wrap { justify-content: flex-start; padding-top: 72px; padding-bottom: 360px; }
+  .f06-item:first-child, .f06-rot { font-size: clamp(2.5rem, 12.2vw, 3.75rem); line-height: 1.02; letter-spacing: -0.035em; }
+  .f06-rot { max-width: none; }
+  .f06:not(.is-run) .f06-wrap { padding-bottom: 480px; }
+  /* Phone: the hero image unflipped, so the deep purple sits under the type and the light rises behind the crystal. */
+  .f06-ground img { top: 0; transform: none; object-position: 70% 50%; }
+  .f06-dof { display: none; }
+  .f06-pause { right: auto; left: var(--g); }
 }
-@media (prefers-reduced-motion: reduce) { .f06-canvas { transition: none; } }
 
 /* ===== 07-products ===== */
 /* 07 Products. Reuses Danijel's .pcard / .plate / .pview / .ui product UI; layout follows Ivan's #products. */
