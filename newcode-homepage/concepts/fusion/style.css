@@ -1447,6 +1447,29 @@ body.menu-open { overflow: hidden; }
   .navbar__cta .arrow { display: none; }
 }
 
+/* ===== 02-trusted ===== */
+/* 02 trusted: Ivan's #customers. One large sentence; with JS and motion allowed, its words fill from grey to ink as it scrolls past.
+   Without JS or with reduced motion the sentence is plain ink text. Type is Ivan's 63.36px at 1440, held at 0.745 of the hero H1 at every width. */
+.f02 {
+  background: #F7F5F0;
+  color: #241C3B;
+  padding: 22vh clamp(20px, 3.3333vw, 60px);
+  padding: 22svh clamp(20px, 3.3333vw, 60px);
+}
+.f02-text {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(26px, 4.4vw, 79.2px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #241C3B;
+  text-wrap: pretty;
+}
+/* Word layer is built by JS (aria-hidden); the real sentence stays in a visually hidden span for screen readers. */
+.js .f02-word { color: #D8D3CB; }
+@media (prefers-reduced-motion: reduce) { .js .f02-word { color: #241C3B !important; } }
+
 /* ===== 04-harness ===== */
 /* 04 harness: Ivan's "Constellation" story. Default (phones, no JS): a dark card with the five beats stacked, each with a still of its form.
    .f04--pin (JS, >=1024px, motion allowed) turns it into the pinned scroll story: the card zooms in, then one WebGL particle field morphs through five forms. */
