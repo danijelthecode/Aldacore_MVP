@@ -452,33 +452,34 @@
 <!-- ===== 06-capabilities ===== -->
 <!-- CANDIDATE (not decided by the team): Ivan's rotating "powered by" band, offered for item 6 "Newcode capabilities". -->
 <section class="f06" aria-labelledby="f06-title">
-  <!-- Color field (Lovable method, Newcode hues): two offset lobes of #57068C to #D596FE with a #F1E9FA peak rise off the bottom edge, over a wide purple atmosphere, with a dark notch held under the rotator. Decorative. -->
-  <div class="f06-art" aria-hidden="true"><div class="f06-par"><div class="f06-enter">
-    <i class="f06-wash"></i><i class="f06-lobe f06-lobe--a"></i><i class="f06-lobe f06-lobe--b"></i><i class="f06-notch"></i>
-  </div></div></div>
+  <!-- Silk field: hairline threads in one diagonal fold that pinches to a few white fibers right of center. Decorative.
+       The still is a pre-rendered frame of the shader; it shows without WebGL and while the shader compiles. -->
+  <div class="f06-still" aria-hidden="true"></div>
+  <canvas class="f06-canvas" aria-hidden="true"></canvas>
   <div class="f06-wrap">
     <div class="f06-head">
       <h2 class="f06-title" id="f06-title">Your AI enabled law firm <span class="f06-nb">powered by</span></h2>
-      <button type="button" class="f06-pause" data-paused="false" hidden>
-        <svg class="f06-i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8M8.5 2v8"/></svg>
-        <svg class="f06-i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>
-        <span class="f06-pause-label">Pause</span><span class="visually-hidden"> the rotating capabilities</span>
-      </button>
+      <ul class="f06-list">
+        <li class="f06-item">Workflow orchestration</li>
+        <li class="f06-item">Contract review</li>
+        <li class="f06-item">Case-law analysis</li>
+        <li class="f06-item">System integrations</li>
+        <li class="f06-item">Fund formation</li>
+        <li class="f06-item">Knowledge ingestion</li>
+        <li class="f06-item">Data structuring</li>
+        <li class="f06-item">Cloud deployment</li>
+        <li class="f06-item">Document analysis</li>
+        <li class="f06-item">Structured outputs</li>
+        <li class="f06-item">Legal reasoning</li>
+        <li class="f06-item">Governed execution</li>
+      </ul>
+      <p class="f06-rot" aria-hidden="true"></p>
     </div>
-    <ul class="f06-list">
-      <li class="f06-item is-on">Workflow orchestration</li>
-      <li class="f06-item">Contract review</li>
-      <li class="f06-item">Case-law analysis</li>
-      <li class="f06-item">System integrations</li>
-      <li class="f06-item">Fund formation</li>
-      <li class="f06-item">Knowledge ingestion</li>
-      <li class="f06-item">Data structuring</li>
-      <li class="f06-item">Cloud deployment</li>
-      <li class="f06-item">Document analysis</li>
-      <li class="f06-item">Structured outputs</li>
-      <li class="f06-item">Legal reasoning</li>
-      <li class="f06-item">Governed execution</li>
-    </ul>
+    <button type="button" class="f06-pause" data-paused="false" hidden>
+      <svg class="f06-i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8M8.5 2v8"/></svg>
+      <svg class="f06-i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>
+      <span class="f06-pause-label">Pause</span><span class="visually-hidden"> the rotating capabilities and the animation</span>
+    </button>
   </div>
 </section>
 
