@@ -28,7 +28,7 @@
     },
     "Harness.dc.html": {
       "x": 0,
-      "y": 1120,
+      "y": 2048,
       "w": 1440,
       "h": 3600,
       "title": "02 Harness on Ivan's deep purple particle scroll",
@@ -44,7 +44,7 @@
     },
     "FourCs.dc.html": {
       "x": 0,
-      "y": 4840,
+      "y": 5768,
       "w": 1440,
       "h": 3600,
       "title": "03 The 4 C's (Ivan)",
@@ -60,7 +60,7 @@
     },
     "Capabilities.dc.html": {
       "x": 0,
-      "y": 8560,
+      "y": 9488,
       "w": 1440,
       "h": 343,
       "title": "04 Capabilities rotating band (open)",
@@ -76,7 +76,7 @@
     },
     "Products.dc.html": {
       "x": 0,
-      "y": 9023,
+      "y": 9951,
       "w": 1440,
       "h": 2348,
       "title": "05 Products (fusion)",
@@ -92,7 +92,7 @@
     },
     "Film.dc.html": {
       "x": 0,
-      "y": 11491,
+      "y": 12419,
       "w": 1440,
       "h": 900,
       "title": "06 Full-width film (Ivan)",
@@ -108,7 +108,7 @@
     },
     "Customers.dc.html": {
       "x": 0,
-      "y": 12511,
+      "y": 13439,
       "w": 1440,
       "h": 2107,
       "title": "07 Customers (Ivan, adjusted)",
@@ -124,7 +124,7 @@
     },
     "Practice.dc.html": {
       "x": 0,
-      "y": 14738,
+      "y": 15666,
       "w": 1440,
       "h": 1453,
       "title": "08 Practice areas (Danijel)",
@@ -140,7 +140,7 @@
     },
     "Integrations.dc.html": {
       "x": 0,
-      "y": 16311,
+      "y": 17239,
       "w": 1440,
       "h": 1675,
       "title": "09 MCP 750+ (Ivan interaction, Danijel colors)",
@@ -156,7 +156,7 @@
     },
     "Security.dc.html": {
       "x": 0,
-      "y": 18106,
+      "y": 19034,
       "w": 1440,
       "h": 551,
       "title": "10 Security (Ivan)",
@@ -172,7 +172,7 @@
     },
     "Cta.dc.html": {
       "x": 0,
-      "y": 18777,
+      "y": 19705,
       "w": 1440,
       "h": 899,
       "title": "11 See Newcode CTA (Ivan)",
@@ -188,10 +188,26 @@
     },
     "Footer.dc.html": {
       "x": 0,
-      "y": 19796,
+      "y": 20724,
       "w": 1440,
       "h": 1092,
       "title": "12 Footer (Ivan)",
+      "guides": [
+        {
+          "kind": "columns",
+          "count": 2,
+          "gutter": 0,
+          "margin": 48,
+          "hidden": true
+        }
+      ]
+    },
+    "Trusted.dc.html": {
+      "x": 0,
+      "y": 1085,
+      "w": 1440,
+      "h": 843,
+      "title": "02 Trusted by (original newcode.ai)",
       "guides": [
         {
           "kind": "columns",
@@ -205,6 +221,7 @@
   },
   "order": [
     "Main.dc.html",
+    "Trusted.dc.html",
     "Harness.dc.html",
     "FourCs.dc.html",
     "Capabilities.dc.html",

@@ -1,21 +1,22 @@
-/* 02 trusted: Ivan's #customers. One large sentence; with JS and motion allowed, its words fill from grey to ink as it scrolls past.
-   Without JS or with reduced motion the sentence is plain ink text. Type is Ivan's 63.36px at 1440, held at 0.745 of the hero H1 at every width. */
-.f02 {
-  background: #F7F5F0;
-  color: #241C3B;
-  padding: 22vh clamp(20px, 3.3333vw, 60px);
-  padding: 22svh clamp(20px, 3.3333vw, 60px);
+/* 02 trusted: newcode.ai's "Trusted by" (section.trusted-scope), rebuilt on the live grid. A small label in the 16.89% column and the firm list in the rest.
+   Live motion: the section is 380svh tall, its frame pins, and a spotlight walks the list (each firm goes from ink at 30% to ink and back), driven by a CSS view timeline.
+   Without scroll timelines, with reduced motion, or on short screens the list is plain ink (live leaves it at 30% there; we keep it readable).
+   Brand mapping: live bg #EBECF0 becomes cream, live off-black #353533 becomes ink. */
+.f02 { background: #F7F5F0; color: #241C3B; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.f02-inner { width: 100%; padding: 80px clamp(20px, 3.3333vw, 60px); }
+.f02-label { margin: 0; font-size: clamp(16px, 1.389vw, 25px); line-height: 2.2; letter-spacing: -0.02em; font-weight: 400; color: #241C3B; }
+.f02-firms { margin: 24px 0 0; font-size: clamp(24px, 3.681vw, 66.25px); line-height: 1.1509; letter-spacing: -0.02em; font-weight: 400; color: #241C3B; }
+@media (min-width: 1024px) {
+  .f02-inner { display: grid; grid-template-columns: 16.89% 1fr; align-items: start; padding-top: 162.5px; padding-bottom: 192.5px; }
+  .f02-label { padding-top: 192.5px; font-size: clamp(20px, 1.389vw, 25px); } /* live root is 20px from 1024 up, so its 1rem floor is 20px here */
+  .f02-firms { margin-top: 0; }
 }
-.f02-text {
-  margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: clamp(26px, 4.4vw, 79.2px);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  color: #241C3B;
-  text-wrap: pretty;
+@keyframes f02-highlight { 40%, 60% { color: #241C3B; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+    .f02 { view-timeline-name: --f02; height: 380vh; height: 380svh; }
+    .f02-frame { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
+    .f02-firms { color: rgba(36, 28, 59, 0.3); }
+    .f02-firm { animation: f02-highlight linear both; animation-duration: auto; animation-timeline: --f02; animation-range: contain var(--fs) contain var(--fe); }
+  }
 }
-/* Word layer is built by JS (aria-hidden); the real sentence stays in a visually hidden span for screen readers. */
-.js .f02-word { color: #D8D3CB; }
-@media (prefers-reduced-motion: reduce) { .js .f02-word { color: #241C3B !important; } }

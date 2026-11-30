@@ -22,3 +22,23 @@
 .f06-pause svg { width: 12px; height: 12px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .f06-i-play, .f06-pause[data-paused="true"] .f06-i-pause { display: none; }
 .f06-pause[data-paused="true"] .f06-i-play { display: block; }
+
+/* Purple grain band: breaks the run of cream sections. Text only, so purple is allowed. */
+.f06 { color: #FFFFFF; background-color: #241C3B;
+  background-image:
+    url("../../assets/textures/grain-light.png"),
+    radial-gradient(60% 90% at 88% 10%, rgba(213, 150, 254, 0.42) 0%, rgba(213, 150, 254, 0) 70%),
+    radial-gradient(70% 120% at 8% 110%, rgba(87, 6, 140, 0.95) 0%, rgba(87, 6, 140, 0) 72%),
+    linear-gradient(120deg, #241C3B 0%, #57068C 55%, #241C3B 100%);
+  background-size: 200px 200px, auto, auto, auto; }
+.f06::before { width: 70vw; height: 120%; left: 62%; top: 40%;
+  background: radial-gradient(closest-side, rgba(213, 150, 254, 0.28), rgba(213, 150, 254, 0));
+  animation: f06-drift 18s ease-in-out infinite alternate; }
+@keyframes f06-drift { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-62%, -42%) scale(1.15); } }
+.f06-title { color: rgba(255, 255, 255, 0.78); }
+.f06.f06-on .f06-list, .f06-list { color: #FFFFFF; }
+.f06-item:not(:last-child)::after { color: #D596FE; }
+.f06-pause { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.f06-pause:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7); }
+.f06-pause:focus-visible { outline-color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) { .f06::before { animation: none; } }
