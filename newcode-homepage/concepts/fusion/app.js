@@ -13,7 +13,7 @@
   var hero = $('.hero');
   var header = $('.site-header');
   var bar = $('.navbar');
-  var darkSel = '.on-dark, .f04-card, .f09-story--dark';
+  var darkSel = '.on-dark, .f04-card, .f09-story--dark, .f06';
   function updateHeader() {
     if (!header || !bar) return;
     header.classList.toggle('is-scrolled', window.scrollY > 100);
@@ -808,17 +808,17 @@ mode();
 /* ===== 06-capabilities ===== */
 ;(function(){
 /* 06 Capabilities band (candidate): rotates one phrase every 2.6 s while on screen. Pauses on hover, on focus and with the
-   visible button; never starts under reduced motion (the full list stays readable). */
+   visible button; never starts under reduced motion (the full list stays readable). Also arms the color field entrance and pauses
+   its drift off screen and with the button. */
 var sec = document.querySelector('section.f06');
 if (!sec) return;
 var list = sec.querySelector('.f06-list');
 var items = [].slice.call(sec.querySelectorAll('.f06-item'));
-var live = sec.querySelector('.f06-live');
 var btn = sec.querySelector('.f06-pause');
 if (!list || items.length < 2) return;
 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-sec.classList.add('f06-on');
+sec.classList.add('f06-on', 'f06-arm', 'f06-idle');
 list.setAttribute('aria-hidden', 'true');
 if (btn) btn.hidden = false;
 var i = 0, timer = null, inView = !('IntersectionObserver' in window), hold = false, stopped = false;
@@ -831,9 +831,10 @@ function show(n) {
   setTimeout(function () { old.classList.remove('is-out'); }, 1150);
   i = n;
   items[i].classList.add('is-on');
-  if (live) live.textContent = items[i].textContent;
 }
 function sync() {
+  sec.classList.toggle('f06-idle', !inView);
+  if (inView) sec.classList.add('f06-in');
   var run = inView && !hold && !stopped;
   if (run && !timer) timer = setInterval(function () { show((i + 1) % items.length); }, 2600);
   if (!run && timer) { clearInterval(timer); timer = null; }
@@ -845,12 +846,13 @@ sec.addEventListener('focusout', function (e) { if (!sec.contains(e.relatedTarge
 if (btn) btn.addEventListener('click', function () {
   stopped = !stopped;
   btn.setAttribute('data-paused', String(stopped));
+  sec.classList.toggle('f06-still', stopped);
   var label = btn.querySelector('.f06-pause-label');
   if (label) label.textContent = stopped ? 'Play' : 'Pause';
   sync();
 });
 if ('IntersectionObserver' in window) {
-  new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; sync(); }, { rootMargin: '-20% 0px' }).observe(sec);
+  new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; sync(); }, { rootMargin: '0px 0px -10% 0px' }).observe(sec);
 }
 sync();
 

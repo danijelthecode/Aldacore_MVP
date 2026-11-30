@@ -1,44 +1,73 @@
-/* 06 Capabilities band (candidate): Ivan's "powered by" rotator. Static wrapped list without JS or with reduced motion. */
-.f06 { --gutter-live: clamp(20px, 3.3333vw, 60px); position: relative; overflow: hidden; background: var(--cream); color: var(--ink); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.f06::before { content: ""; position: absolute; left: 50%; top: 50%; width: 90vw; height: 70%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(87, 6, 140, 0.1), rgba(87, 6, 140, 0)); }
-.f06-wrap { position: relative; padding: clamp(56px, 9vh, 112px) var(--gutter-live) clamp(72px, 9vh, 96px); }
-.f06-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.f06-title { font-family: inherit; font-size: clamp(1.375rem, 1rem + 1.6vw, 2.75rem); line-height: 1.2; letter-spacing: -0.02em; color: var(--grey); }
-.f06-list { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem); line-height: 1.3; letter-spacing: -0.02em; }
-.f06-item:not(:last-child)::after { content: "\00B7"; padding: 0 0.45em; color: var(--purple-deep); }
+/* 06 Capabilities band (candidate): Ivan's "powered by" rotator over a brand color field. Static wrapped list without JS or with reduced motion. */
+.f06 { --gutter-live: clamp(20px, 3.3333vw, 60px); 
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: max(560px, 70vh);
+  margin-inline: 8px; border-radius: clamp(16px, 1.6vw, 24px);
+  background: #241C3B; color: #FFFFFF; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+/* Grain over the glow: tactile and kills banding on the long ramps. No blend mode: soft-light doubled frame times. */
+.f06::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.1;
+  background: url("../../assets/textures/grain-light.png") 0 0 / 200px 200px; }
+
+/* Color field: every layer is a % box of the band, so the lobes keep their place at any width and height. Each gradient
+   eases out over many stops (no CSS blur). Brightest pixels are #F1E9FA into #D596FE, never white. */
+.f06-art { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.f06-par, .f06-enter { position: absolute; inset: 0; }
+.f06-art i { position: absolute; display: block; }
+.f06-wash { left: -15%; width: 130%; top: 52%; height: 96%;
+  background: radial-gradient(closest-side, rgba(87, 6, 140, 0.78), rgba(87, 6, 140, 0.62) 30%, rgba(87, 6, 140, 0.4) 55%, rgba(87, 6, 140, 0.18) 75%, rgba(87, 6, 140, 0.05) 90%, rgba(87, 6, 140, 0)); }
+.f06-lobe { background: radial-gradient(closest-side, #F1E9FA, rgba(213, 150, 254, 0.98) 16%, rgba(213, 150, 254, 0.94) 34%, rgba(213, 150, 254, 0.8) 46%, rgba(87, 6, 140, 0.82) 64%, rgba(87, 6, 140, 0.5) 77%, rgba(87, 6, 140, 0.2) 88%, rgba(87, 6, 140, 0.05) 96%, rgba(87, 6, 140, 0)); }
+.f06-lobe--a { --x: 25%; --y: 106%; --w: 82%; --h: 128%; }
+.f06-lobe--b { --x: 78%; --y: 112%; --w: 76%; --h: 120%; }
+.f06-lobe { left: calc(var(--x) - var(--w) / 2); top: calc(var(--y) - var(--h) / 2); width: var(--w); height: var(--h); }
+/* The dark wedge between the lobes, under the rotator. */
+.f06-notch { left: 29%; width: 42%; top: 40%; height: 100%;
+  background: radial-gradient(closest-side, rgba(36, 28, 59, 0.9), rgba(36, 28, 59, 0.72) 30%, rgba(36, 28, 59, 0.42) 58%, rgba(36, 28, 59, 0.16) 82%, rgba(36, 28, 59, 0)); }
+
+/* Motion (transform/opacity only). Entrance when the band enters view: the field rises, then each lobe blooms in turn.
+   Ambient: the two lobes drift against each other (about 3% each), so the shapes breathe. Only with JS and motion allowed. */
+.f06.f06-on .f06-lobe--a { animation: f06-a 17s ease-in-out infinite alternate; will-change: transform; }
+.f06.f06-on .f06-lobe--b { animation: f06-b 21s ease-in-out infinite alternate; will-change: transform; }
+@keyframes f06-a { from { transform: none; } to { transform: translate(4%, -5%) scale(1.06); } }
+@keyframes f06-b { from { transform: translate(0, -3%) scale(1.04); } to { transform: translate(-4%, 3%); } }
+.f06.f06-arm .f06-enter { opacity: 0; transform: translateY(35%); }
+.f06.f06-arm .f06-lobe { opacity: 0; }
+.f06.f06-arm.f06-in .f06-enter { opacity: 1; transform: none; transition: opacity 1.4s cubic-bezier(0.215, 0.61, 0.355, 1), transform 1.6s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.f06.f06-arm.f06-in .f06-lobe--a { opacity: 1; transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1) 0.25s; }
+.f06.f06-arm.f06-in .f06-lobe--b { opacity: 1; transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1) 0.5s; }
+/* Scroll parallax: the field lags the content slightly while the band crosses the viewport. */
+@supports (animation-timeline: view()) {
+  .f06-par { animation: f06-par linear both; animation-timeline: view(); animation-range: cover; }
+  @keyframes f06-par { from { transform: translateY(-8%); } to { transform: translateY(6%); } }
+}
+/* Off screen or paused by the button: the drift stops. */
+.f06.f06-idle .f06-lobe, .f06.f06-still .f06-lobe { animation-play-state: paused; }
+
+.f06-wrap { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; padding: clamp(96px, 15vh, 168px) calc(var(--gutter-live) - 8px) clamp(240px, 36vh, 360px); }
+.f06-head { display: contents; }
+.f06-title { font-family: inherit; font-size: clamp(1.375rem, 1rem + 1.6vw, 2.75rem); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.8); text-wrap: wrap; }
+.f06-nb { white-space: nowrap; }
+.f06-list { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; max-width: 60rem; font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem); line-height: 1.3; letter-spacing: -0.02em; color: #FFFFFF; }
+.f06-item:not(:last-child)::after { content: "\00B7"; padding: 0 0.45em; color: #D596FE; }
 /* Rotating (JS on, motion allowed): one phrase at a time, sliding up out of a one-line mask. */
-.f06.f06-on .f06-list { display: grid; height: 1.18em; overflow: hidden; margin-top: 12px; font-size: clamp(2rem, 7.2vw, 8.75rem); line-height: 1.1; letter-spacing: -0.045em; }
+.f06.f06-on .f06-list { display: grid; justify-items: center; width: 100%; max-width: none; height: 1.18em; overflow: hidden; margin-top: 12px; font-size: clamp(1.5rem, 7.2vw, 8.75rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.045em; }
 .f06.f06-on .f06-item { grid-area: 1 / 1; white-space: nowrap; transform: translateY(105%); }
 .f06.f06-on .f06-item::after { content: none; }
 .f06.f06-on .f06-item.is-on { transform: none; transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1); }
 .f06.f06-on .f06-item.is-out { transform: translateY(-105%); transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1); }
-/* Pause sits bottom right of the band (like the hero and CTA toggles), out of the sentence it controls. */
-.f06-pause { position: absolute; right: var(--gutter-live); bottom: clamp(16px, 3vh, 32px); display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px; border-radius: 999px; background: var(--white); color: var(--ink);
-  box-shadow: 0 0 0 1px var(--hairline); font-size: 0.8125rem; font-weight: 500; }
+
+/* Pause sits bottom right of the band (like the hero and CTA toggles). Dark glass so it holds contrast over the bright lobe. */
+.f06-pause { position: absolute; right: calc(var(--gutter-live) - 8px); bottom: clamp(16px, 3vh, 32px); display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 12px; border-radius: 999px;
+  background: rgba(36, 28, 59, 0.72); color: #FFFFFF; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 0.8125rem; font-weight: 500; }
 .f06-pause[hidden] { display: none; }
-.f06-pause:hover { box-shadow: 0 0 0 1px var(--purple-deep); }
-.f06-pause:focus-visible { outline: 2px solid var(--purple-deep); outline-offset: 3px; }
+.f06-pause:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7); }
+.f06-pause:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
 .f06-pause svg { width: 12px; height: 12px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .f06-i-play, .f06-pause[data-paused="true"] .f06-i-pause { display: none; }
 .f06-pause[data-paused="true"] .f06-i-play { display: block; }
 
-/* Purple grain band: breaks the run of cream sections. Text only, so purple is allowed. */
-.f06 { color: #FFFFFF; background-color: #241C3B;
-  background-image:
-    url("../../assets/textures/grain-light.png"),
-    radial-gradient(60% 90% at 88% 10%, rgba(213, 150, 254, 0.42) 0%, rgba(213, 150, 254, 0) 70%),
-    radial-gradient(70% 120% at 8% 110%, rgba(87, 6, 140, 0.95) 0%, rgba(87, 6, 140, 0) 72%),
-    linear-gradient(120deg, #241C3B 0%, #57068C 55%, #241C3B 100%);
-  background-size: 200px 200px, auto, auto, auto; }
-.f06::before { width: 70vw; height: 120%; left: 62%; top: 40%;
-  background: radial-gradient(closest-side, rgba(213, 150, 254, 0.28), rgba(213, 150, 254, 0));
-  animation: f06-drift 18s ease-in-out infinite alternate; }
-@keyframes f06-drift { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-62%, -42%) scale(1.15); } }
-.f06-title { color: rgba(255, 255, 255, 0.78); }
-.f06.f06-on .f06-list, .f06-list { color: #FFFFFF; }
-.f06-item:not(:last-child)::after { color: #D596FE; }
-.f06-pause { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.f06-pause:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7); }
-.f06-pause:focus-visible { outline-color: #FFFFFF; }
-@media (prefers-reduced-motion: reduce) { .f06::before { animation: none; } }
+@media (max-width: 767px) { .f06 { min-height: max(520px, 70svh); }
+  .f06.f06-on .f06-list { font-size: min(8.2vw, 2rem); }
+  .f06-lobe--a { --x: 14%; --w: 130%; --h: 128%; } .f06-lobe--b { --x: 90%; --y: 114%; --w: 120%; --h: 116%; } .f06-notch { left: 20%; width: 60%; } }
+/* Reduced motion: the settled frame (JS never arms the entrance or drift), no parallax. */
+@media (prefers-reduced-motion: reduce) {
+  .f06-par { animation: none; }
+}

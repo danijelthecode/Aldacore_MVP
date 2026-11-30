@@ -13,7 +13,7 @@
   var hero = $('.hero');
   var header = $('.site-header');
   var bar = $('.navbar');
-  var darkSel = '.on-dark, .f04-card, .f09-story--dark';
+  var darkSel = '.on-dark, .f04-card, .f09-story--dark, .f06';
   function updateHeader() {
     if (!header || !bar) return;
     header.classList.toggle('is-scrolled', window.scrollY > 100);
