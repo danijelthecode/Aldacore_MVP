@@ -1796,6 +1796,13 @@ html:not(.js) #f07-aurora .pview { background-image: url("../../assets/plates/wi
 /* Ivan's two lead plates share one height; the UI on them scales with plate width (container units). */
 @media (min-width: 1024px) { .f07 .pcard--large .plate { aspect-ratio: auto; height: clamp(400px, 37vw, 540px); } }
 
+/* Voyager, Cowork, Word Add In: a very light gradient with fine grain instead of flat lavender. */
+.f07 .f07-card .plate {
+  background-color: #F7F5F0;
+  background-image: url("../../assets/textures/grain.png"), radial-gradient(85% 75% at 88% 0%, rgba(241, 233, 250, 0.95) 0%, rgba(241, 233, 250, 0) 62%), radial-gradient(70% 60% at 0% 100%, rgba(216, 211, 203, 0.35) 0%, rgba(216, 211, 203, 0) 65%), linear-gradient(180deg, #FFFFFF 0%, #F7F5F0 100%);
+  background-size: 200px 200px, auto, auto, auto;
+}
+
 /* ===== 08-film ===== */
 .f08 { position: relative; height: 100vh; min-height: 680px; max-height: 1080px; overflow: hidden; background: #241C3B; color: #fff; font-family: "Inter", system-ui, sans-serif; }
 .f08-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1878,14 +1885,12 @@ html:not(.js) .f08-actions { display: none; }
 .f09-link span { transition: transform .5s cubic-bezier(.16,1,.3,1); }
 .f09-link:hover span, .f09-link:focus-visible span { transform: translateX(6px); }
 .f09-link:hover { color: #57068C; }
-.f09-story--dark { padding: clamp(24px, 2.4vw, 40px); border-radius: 24px; color: #fff; background: radial-gradient(130% 110% at 15% 0%, #57068C 0%, #241C3B 100%); }
-.f09-story--dark .f09-kicker { color: rgba(255,255,255,.72); }
-.f09-story--dark .f09-link:hover { color: #D596FE; }
-.f09-story--dark :focus-visible { outline-color: #fff; }
+/* The Bar of Ireland: Danijel's white story card (index.html .story), not a dark panel. */
+.f09-story--dark { padding: clamp(24px, 2.4vw, 40px); border-radius: 28px; color: #241C3B; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(36, 28, 59, 0.08); }
 .f09-facts { display: grid; flex: 1; grid-auto-rows: 1fr; gap: 14px; margin-top: 6px; }
-.f09-facts > div { display: grid; align-content: start; gap: 4px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.15); }
-.f09-facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.72); }
-.f09-facts dd { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.92); }
+.f09-facts > div { display: grid; align-content: start; gap: 4px; padding-top: 14px; border-top: 1px solid #D8D3CB; }
+.f09-facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #5B5566; }
+.f09-facts dd { margin: 0; font-size: 15px; line-height: 1.5; color: #241C3B; }
 
 @media (min-width: 768px) {
   /* Live grid: 15.03% gap split (28.27% | 15.03% | 52.68%). */
@@ -1976,6 +1981,13 @@ html:not(.js) .f08-actions { display: none; }
   .f11-anim .f11-row { opacity: 1; transform: none; transition: none; }
 }
 .f11-note[hidden] { display: none; } /* review note kept in source for reviewers */
+
+/* 750+ MCP card: the same light gradient and grain as the product cards, no flat lavender. */
+.f11-plate {
+  background-color: #F7F5F0;
+  background-image: url("../../assets/textures/grain.png"), radial-gradient(85% 75% at 88% 0%, rgba(241, 233, 250, 0.95) 0%, rgba(241, 233, 250, 0) 62%), radial-gradient(70% 60% at 0% 100%, rgba(216, 211, 203, 0.35) 0%, rgba(216, 211, 203, 0) 65%), linear-gradient(180deg, #FFFFFF 0%, #F7F5F0 100%);
+  background-size: 200px 200px, auto, auto, auto;
+}
 
 /* ===== 12-security ===== */
 /* 12 Security: Ivan's band, rebuilt from #241C3B with a #57068C glow (no off-palette purples). */

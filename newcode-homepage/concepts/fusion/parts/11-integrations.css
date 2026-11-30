@@ -56,3 +56,10 @@
   .f11-anim .f11-row { opacity: 1; transform: none; transition: none; }
 }
 .f11-note[hidden] { display: none; } /* review note kept in source for reviewers */
+
+/* 750+ MCP card: the same light gradient and grain as the product cards, no flat lavender. */
+.f11-plate {
+  background-color: #F7F5F0;
+  background-image: url("../../assets/textures/grain.png"), radial-gradient(85% 75% at 88% 0%, rgba(241, 233, 250, 0.95) 0%, rgba(241, 233, 250, 0) 62%), radial-gradient(70% 60% at 0% 100%, rgba(216, 211, 203, 0.35) 0%, rgba(216, 211, 203, 0) 65%), linear-gradient(180deg, #FFFFFF 0%, #F7F5F0 100%);
+  background-size: 200px 200px, auto, auto, auto;
+}

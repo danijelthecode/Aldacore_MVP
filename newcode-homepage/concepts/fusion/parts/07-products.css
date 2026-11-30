@@ -65,3 +65,10 @@ html:not(.js) #f07-aurora .pview { background-image: url("../../assets/plates/wi
 }
 /* Ivan's two lead plates share one height; the UI on them scales with plate width (container units). */
 @media (min-width: 1024px) { .f07 .pcard--large .plate { aspect-ratio: auto; height: clamp(400px, 37vw, 540px); } }
+
+/* Voyager, Cowork, Word Add In: a very light gradient with fine grain instead of flat lavender. */
+.f07 .f07-card .plate {
+  background-color: #F7F5F0;
+  background-image: url("../../assets/textures/grain.png"), radial-gradient(85% 75% at 88% 0%, rgba(241, 233, 250, 0.95) 0%, rgba(241, 233, 250, 0) 62%), radial-gradient(70% 60% at 0% 100%, rgba(216, 211, 203, 0.35) 0%, rgba(216, 211, 203, 0) 65%), linear-gradient(180deg, #FFFFFF 0%, #F7F5F0 100%);
+  background-size: 200px 200px, auto, auto, auto;
+}
